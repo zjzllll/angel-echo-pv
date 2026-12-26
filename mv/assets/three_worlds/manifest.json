@@ -1,0 +1,242 @@
+[
+  {
+    "id": "three_00_astrolabe_orrery",
+    "index": 0,
+    "name": "astrolabe_orrery",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_00_astrolabe_orrery.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_01_gothic_bone_tunnel",
+    "index": 1,
+    "name": "gothic_bone_tunnel",
+    "camera_curve": "linear",
+    "path": "mv/assets/three_worlds/three_01_gothic_bone_tunnel.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_02_murmuration_needles",
+    "index": 2,
+    "name": "murmuration_needles",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_02_murmuration_needles.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_03_prism_fibonacci_helix",
+    "index": 3,
+    "name": "prism_fibonacci_helix",
+    "camera_curve": "ease_in",
+    "path": "mv/assets/three_worlds/three_03_prism_fibonacci_helix.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_04_wing_venation_lattice",
+    "index": 4,
+    "name": "wing_venation_lattice",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_04_wing_venation_lattice.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_05_harmonic_chrysalis",
+    "index": 5,
+    "name": "harmonic_chrysalis",
+    "camera_curve": "ease_out",
+    "path": "mv/assets/three_worlds/three_05_harmonic_chrysalis.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_06_basalt_monolith_beam",
+    "index": 6,
+    "name": "basalt_monolith_beam",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_06_basalt_monolith_beam.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_07_droste_portal_suction",
+    "index": 7,
+    "name": "droste_portal_suction",
+    "camera_curve": "ease_in",
+    "path": "mv/assets/three_worlds/three_07_droste_portal_suction.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_08_pendulum_wave_array",
+    "index": 8,
+    "name": "pendulum_wave_array",
+    "camera_curve": "linear",
+    "path": "mv/assets/three_worlds/three_08_pendulum_wave_array.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_09_specimen_cards_flight",
+    "index": 9,
+    "name": "specimen_cards_flight",
+    "camera_curve": "linear",
+    "path": "mv/assets/three_worlds/three_09_specimen_cards_flight.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_10_mycelium_tunnel",
+    "index": 10,
+    "name": "mycelium_tunnel",
+    "camera_curve": "linear",
+    "path": "mv/assets/three_worlds/three_10_mycelium_tunnel.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_11_orbiting_relic_ring",
+    "index": 11,
+    "name": "orbiting_relic_ring",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_11_orbiting_relic_ring.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_12_smoky_quartz_cavern",
+    "index": 12,
+    "name": "smoky_quartz_cavern",
+    "camera_curve": "linear",
+    "path": "mv/assets/three_worlds/three_12_smoky_quartz_cavern.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_13_clockwork_gear_tower",
+    "index": 13,
+    "name": "clockwork_gear_tower",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_13_clockwork_gear_tower.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_14_chladni_sand_3d",
+    "index": 14,
+    "name": "chladni_sand_3d",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_14_chladni_sand_3d.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_15_mobius_link_chain",
+    "index": 15,
+    "name": "mobius_link_chain",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_15_mobius_link_chain.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_16_inverted_organ_mandala",
+    "index": 16,
+    "name": "inverted_organ_mandala",
+    "camera_curve": "ease_out",
+    "path": "mv/assets/three_worlds/three_16_inverted_organ_mandala.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_17_wireframe_bloom",
+    "index": 17,
+    "name": "wireframe_bloom",
+    "camera_curve": "ease_out",
+    "path": "mv/assets/three_worlds/three_17_wireframe_bloom.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_18_obsidian_liquid_waves",
+    "index": 18,
+    "name": "obsidian_liquid_waves",
+    "camera_curve": "linear",
+    "path": "mv/assets/three_worlds/three_18_obsidian_liquid_waves.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_19_specimen_drawer_wall",
+    "index": 19,
+    "name": "specimen_drawer_wall",
+    "camera_curve": "linear",
+    "path": "mv/assets/three_worlds/three_19_specimen_drawer_wall.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_20_meteor_relic_shower",
+    "index": 20,
+    "name": "meteor_relic_shower",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_20_meteor_relic_shower.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_21_menger_ruins",
+    "index": 21,
+    "name": "menger_ruins",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_21_menger_ruins.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_22_corona_magnetic_halo",
+    "index": 22,
+    "name": "corona_magnetic_halo",
+    "camera_curve": "ease_in",
+    "path": "mv/assets/three_worlds/three_22_corona_magnetic_halo.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  },
+  {
+    "id": "three_23_fractured_mirror_wings",
+    "index": 23,
+    "name": "fractured_mirror_wings",
+    "camera_curve": "ease_in_out",
+    "path": "mv/assets/three_worlds/three_23_fractured_mirror_wings.npy",
+    "frames": 144,
+    "w": 1600,
+    "h": 680
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "glsl_02_0_ferrofluid",
+    "world": 2,
+    "variant": 0,
+    "name": "ferrofluid",
+    "path": "mv/assets/glsl_worlds/glsl_02_0_ferrofluid.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_02_1_ferrofluid",
+    "world": 2,
+    "variant": 1,
+    "name": "ferrofluid",
+    "path": "mv/assets/glsl_worlds/glsl_02_1_ferrofluid.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_03_0_caustic_pool",
+    "world": 3,
+    "variant": 0,
+    "name": "caustic_pool",
+    "path": "mv/assets/glsl_worlds/glsl_03_0_caustic_pool.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_03_1_caustic_pool",
+    "world": 3,
+    "variant": 1,
+    "name": "caustic_pool",
+    "path": "mv/assets/glsl_worlds/glsl_03_1_caustic_pool.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_04_0_crystal_birefringence",
+    "world": 4,
+    "variant": 0,
+    "name": "crystal_birefringence",
+    "path": "mv/assets/glsl_worlds/glsl_04_0_crystal_birefringence.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_04_1_crystal_birefringence",
+    "world": 4,
+    "variant": 1,
+    "name": "crystal_birefringence",
+    "path": "mv/assets/glsl_worlds/glsl_04_1_crystal_birefringence.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_05_0_coherent_fringes",
+    "world": 5,
+    "variant": 0,
+    "name": "coherent_fringes",
+    "path": "mv/assets/glsl_worlds/glsl_05_0_coherent_fringes.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_05_1_coherent_fringes",
+    "world": 5,
+    "variant": 1,
+    "name": "coherent_fringes",
+    "path": "mv/assets/glsl_worlds/glsl_05_1_coherent_fringes.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_06_0_airy_diffraction",
+    "world": 6,
+    "variant": 0,
+    "name": "airy_diffraction",
+    "path": "mv/assets/glsl_worlds/glsl_06_0_airy_diffraction.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_06_1_airy_diffraction",
+    "world": 6,
+    "variant": 1,
+    "name": "airy_diffraction",
+    "path": "mv/assets/glsl_worlds/glsl_06_1_airy_diffraction.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_07_0_marangoni_cells",
+    "world": 7,
+    "variant": 0,
+    "name": "marangoni_cells",
+    "path": "mv/assets/glsl_worlds/glsl_07_0_marangoni_cells.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_07_1_marangoni_cells",
+    "world": 7,
+    "variant": 1,
+    "name": "marangoni_cells",
+    "path": "mv/assets/glsl_worlds/glsl_07_1_marangoni_cells.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_08_0_chladni_sand",
+    "world": 8,
+    "variant": 0,
+    "name": "chladni_sand",
+    "path": "mv/assets/glsl_worlds/glsl_08_0_chladni_sand.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_08_1_chladni_sand",
+    "world": 8,
+    "variant": 1,
+    "name": "chladni_sand",
+    "path": "mv/assets/glsl_worlds/glsl_08_1_chladni_sand.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_10_0_lensed_starfield",
+    "world": 10,
+    "variant": 0,
+    "name": "lensed_starfield",
+    "path": "mv/assets/glsl_worlds/glsl_10_0_lensed_starfield.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_10_1_lensed_starfield",
+    "world": 10,
+    "variant": 1,
+    "name": "lensed_starfield",
+    "path": "mv/assets/glsl_worlds/glsl_10_1_lensed_starfield.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_11_0_contour_glass",
+    "world": 11,
+    "variant": 0,
+    "name": "contour_glass",
+    "path": "mv/assets/glsl_worlds/glsl_11_0_contour_glass.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_11_1_contour_glass",
+    "world": 11,
+    "variant": 1,
+    "name": "contour_glass",
+    "path": "mv/assets/glsl_worlds/glsl_11_1_contour_glass.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_00_0_thin_film",
+    "world": 0,
+    "variant": 0,
+    "name": "thin_film",
+    "path": "mv/assets/glsl_worlds/glsl_00_0_thin_film.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_00_1_thin_film",
+    "world": 0,
+    "variant": 1,
+    "name": "thin_film",
+    "path": "mv/assets/glsl_worlds/glsl_00_1_thin_film.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_01_0_schlieren",
+    "world": 1,
+    "variant": 0,
+    "name": "schlieren",
+    "path": "mv/assets/glsl_worlds/glsl_01_0_schlieren.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_01_1_schlieren",
+    "world": 1,
+    "variant": 1,
+    "name": "schlieren",
+    "path": "mv/assets/glsl_worlds/glsl_01_1_schlieren.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_09_0_reaction_diffusion",
+    "world": 9,
+    "variant": 0,
+    "name": "reaction_diffusion",
+    "path": "mv/assets/glsl_worlds/glsl_09_0_reaction_diffusion.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "glsl_09_1_reaction_diffusion",
+    "world": 9,
+    "variant": 1,
+    "name": "reaction_diffusion",
+    "path": "mv/assets/glsl_worlds/glsl_09_1_reaction_diffusion.npy",
+    "frames": 144,
+    "w": 1280,
+    "h": 544
+  }
+]

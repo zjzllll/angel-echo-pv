@@ -1,0 +1,589 @@
+{
+  "project": {
+    "title": "ANGEL ECHO — Reliquary of Residual Light / 残光圣物匣",
+    "artist": "Silentroom",
+    "album": "Rainbow Frontier (2019)",
+    "concept": "A pseudo-archaeological and natural-history dossier of an impossible residue called AE-0: wing venation, marine bioluminescence, eclipse corona, fungal mycelium, neural tissue and cathedral acoustics are catalogued as organs of one unseen instrument. Not a literal angel, not cyberpunk.",
+    "canvas": {
+      "width": 1920,
+      "height": 816,
+      "aspect": "40:17",
+      "fps": 24,
+      "frames": 7180,
+      "internal_composite": "1280x544 supersampled to 1920x816 with luma grain added after upscale",
+      "target_mean_luma": [
+        0.1,
+        0.24
+      ],
+      "reference_mean_luma": 0.151
+    }
+  },
+  "palette": {
+    "void_ink": {
+      "hex": "#050607",
+      "rgb": [
+        5,
+        6,
+        7
+      ],
+      "usage": "dominant matte negative space, 45-60% of pixels"
+    },
+    "carbon_slate": {
+      "hex": "#11161A",
+      "rgb": [
+        17,
+        22,
+        26
+      ],
+      "usage": "raised dark archival boards, oxidized iron"
+    },
+    "bone": {
+      "hex": "#D8D2C4",
+      "rgb": [
+        216,
+        210,
+        196
+      ],
+      "usage": "primary type, specimen paper, etched lines; never pure #fff except specular"
+    },
+    "chalk": {
+      "hex": "#F1EFE9",
+      "rgb": [
+        241,
+        239,
+        233
+      ],
+      "usage": "rare glint / corona / specimen pin highlights (<2% pixels)"
+    },
+    "ash_silver": {
+      "hex": "#7E8991",
+      "rgb": [
+        126,
+        137,
+        145
+      ],
+      "usage": "secondary telemetry and mercury surfaces"
+    },
+    "verdigris": {
+      "hex": "#4E7C7A",
+      "rgb": [
+        78,
+        124,
+        122
+      ],
+      "usage": "cold oxidized copper accent, primary cool identity"
+    },
+    "abyss_teal": {
+      "hex": "#183D45",
+      "rgb": [
+        24,
+        61,
+        69
+      ],
+      "usage": "deep marine shadow chroma"
+    },
+    "amber_ember": {
+      "hex": "#C67B3C",
+      "rgb": [
+        198,
+        123,
+        60
+      ],
+      "usage": "warm kick/sub transient accent, amber resin, rim light"
+    },
+    "ochre_rust": {
+      "hex": "#8B432B",
+      "rgb": [
+        139,
+        67,
+        43
+      ],
+      "usage": "iron oxide, aged paper edge, mineral strata"
+    },
+    "cobalt_oxide": {
+      "hex": "#2447B8",
+      "rgb": [
+        36,
+        71,
+        184
+      ],
+      "usage": "rare celestial/blueprint plate accent (<4% pixels, Ch5-Ch6 & pre-climax)"
+    },
+    "spore_sage": {
+      "hex": "#7E9478",
+      "rgb": [
+        126,
+        148,
+        120
+      ],
+      "usage": "subdued mycelium/lichen chapter accent (Ch8)"
+    },
+    "bruise_violet": {
+      "hex": "#574A78",
+      "rgb": [
+        87,
+        74,
+        120
+      ],
+      "usage": "trace accent in harmonic minor bloom passages (<2% pixels)"
+    }
+  },
+  "chapter_color_story": [
+    {
+      "chapter": "I",
+      "range": [
+        0.0,
+        20.17
+      ],
+      "name_cn": "标本前夜",
+      "name_en": "Before the Specimen",
+      "dom": [
+        "void_ink",
+        "carbon_slate",
+        "bone"
+      ],
+      "acc": [
+        "ash_silver"
+      ],
+      "accent_ratio": 0.04,
+      "brightness": "very dark, pinpoints and hairlines"
+    },
+    {
+      "chapter": "II",
+      "range": [
+        20.17,
+        40.38
+      ],
+      "name_cn": "初鸣圣痕",
+      "name_en": "First Resonance",
+      "dom": [
+        "void_ink",
+        "bone"
+      ],
+      "acc": [
+        "amber_ember",
+        "verdigris"
+      ],
+      "accent_ratio": 0.14,
+      "brightness": "hard contrast on first impacts"
+    },
+    {
+      "chapter": "III",
+      "range": [
+        40.38,
+        58.07
+      ],
+      "name_cn": "翅脉解剖",
+      "name_en": "Venation",
+      "dom": [
+        "void_ink",
+        "bone",
+        "ochre_rust"
+      ],
+      "acc": [
+        "verdigris"
+      ],
+      "accent_ratio": 0.16,
+      "brightness": "museum macro contrast"
+    },
+    {
+      "chapter": "IV",
+      "range": [
+        58.07,
+        78.28
+      ],
+      "name_cn": "深海显灵",
+      "name_en": "Pelagic Apparition",
+      "dom": [
+        "void_ink",
+        "abyss_teal",
+        "bone"
+      ],
+      "acc": [
+        "verdigris",
+        "ash_silver"
+      ],
+      "accent_ratio": 0.22,
+      "brightness": "cool bioluminescent silver"
+    },
+    {
+      "chapter": "V",
+      "range": [
+        78.28,
+        103.54
+      ],
+      "name_cn": "日蚀测绘",
+      "name_en": "Eclipse Survey",
+      "dom": [
+        "void_ink",
+        "bone",
+        "ash_silver"
+      ],
+      "acc": [
+        "amber_ember",
+        "cobalt_oxide"
+      ],
+      "accent_ratio": 0.2,
+      "brightness": "rising solar rim and astronomical white"
+    },
+    {
+      "chapter": "VI",
+      "range": [
+        103.54,
+        121.22
+      ],
+      "name_cn": "信号裂教",
+      "name_en": "Signal Schism",
+      "dom": [
+        "void_ink",
+        "bone"
+      ],
+      "acc": [
+        "cobalt_oxide",
+        "amber_ember",
+        "verdigris"
+      ],
+      "accent_ratio": 0.24,
+      "brightness": "stuttering monochrome plates interrupted by spot-ink lattice"
+    },
+    {
+      "chapter": "VII",
+      "range": [
+        121.22,
+        141.43
+      ],
+      "name_cn": "低音圣窟",
+      "name_en": "Sub-bass Crypt",
+      "dom": [
+        "void_ink",
+        "carbon_slate"
+      ],
+      "acc": [
+        "ochre_rust",
+        "bone"
+      ],
+      "accent_ratio": 0.1,
+      "brightness": "bass-heavy obsidian, long dark holds, warm graphite glints"
+    },
+    {
+      "chapter": "VIII",
+      "range": [
+        141.43,
+        156.59
+      ],
+      "name_cn": "菌丝回廊",
+      "name_en": "Mycelial Corridor",
+      "dom": [
+        "void_ink",
+        "bone",
+        "spore_sage"
+      ],
+      "acc": [
+        "verdigris",
+        "amber_ember"
+      ],
+      "accent_ratio": 0.2,
+      "brightness": "damp organic chiaroscuro"
+    },
+    {
+      "chapter": "IX",
+      "range": [
+        156.59,
+        176.8
+      ],
+      "name_cn": "神经群岛",
+      "name_en": "Neural Archipelago",
+      "dom": [
+        "void_ink",
+        "abyss_teal",
+        "bone"
+      ],
+      "acc": [
+        "spore_sage",
+        "ochre_rust"
+      ],
+      "accent_ratio": 0.2,
+      "brightness": "networks over deep water"
+    },
+    {
+      "chapter": "X",
+      "range": [
+        176.8,
+        197.01
+      ],
+      "name_cn": "星仪剧场",
+      "name_en": "Orrery Theatre",
+      "dom": [
+        "void_ink",
+        "bone",
+        "ash_silver"
+      ],
+      "acc": [
+        "amber_ember",
+        "verdigris"
+      ],
+      "accent_ratio": 0.22,
+      "brightness": "brass orbital mechanisms and cold mineral stone"
+    },
+    {
+      "chapter": "XI",
+      "range": [
+        197.01,
+        229.86
+      ],
+      "name_cn": "逆向生长",
+      "name_en": "Reverse Palimpsest",
+      "dom": [
+        "void_ink",
+        "bone"
+      ],
+      "acc": [
+        "bruise_violet",
+        "verdigris",
+        "ochre_rust"
+      ],
+      "accent_ratio": 0.22,
+      "brightness": "recombining evidence, violet-grey harmonic overtones"
+    },
+    {
+      "chapter": "XII",
+      "range": [
+        229.86,
+        242.49
+      ],
+      "name_cn": "白垩极昼",
+      "name_en": "Chalk Meridian",
+      "dom": [
+        "bone",
+        "void_ink",
+        "chalk"
+      ],
+      "acc": [
+        "cobalt_oxide",
+        "amber_ember"
+      ],
+      "accent_ratio": 0.18,
+      "brightness": "brief high-key chalk/porcelain inversion peaking into collapse"
+    },
+    {
+      "chapter": "XIII",
+      "range": [
+        242.49,
+        285.43
+      ],
+      "name_cn": "崩解余灰",
+      "name_en": "Entropy & Ash",
+      "dom": [
+        "void_ink",
+        "carbon_slate",
+        "ash_silver"
+      ],
+      "acc": [
+        "ochre_rust",
+        "amber_ember"
+      ],
+      "accent_ratio": 0.12,
+      "brightness": "progressive energy decay from shattered plates to ash particles"
+    },
+    {
+      "chapter": "Coda",
+      "range": [
+        285.43,
+        299.17
+      ],
+      "name_cn": "尾寂",
+      "name_en": "Reverb Null",
+      "dom": [
+        "void_ink"
+      ],
+      "acc": [
+        "bone"
+      ],
+      "accent_ratio": 0.02,
+      "brightness": "single thin halo fades into true black after 295.15s"
+    }
+  ],
+  "typography": {
+    "display_serif": "BOD_R.TTF / GARA.TTF — high-contrast thin stems, tracked 0.25em-0.5em for Chapter and 2-5 frame word impressions",
+    "italic_latin": "BOD_I.TTF / GARAIT.TTF — taxonomic pseudo-binomials and marginalia",
+    "mono": "consola.ttf — coordinates, wavelength, exposure, frame counters, specimen IDs",
+    "condensed": "bahnschrift.ttf — micro technical labels",
+    "cjk": "simsun.ttc — rare Chinese archival notes, never subtitles or explanatory captions",
+    "rules": [
+      "Chapter card: pure void_ink (#050607), tiny tracked uppercase 'C H A P T E R' plus Roman numeral, centered, 16-28px at 1280x544, preceded/followed by 2-4 frame evidence flashes",
+      "Text impressions last 2-7 frames; either tiny centered (barely legible) or oversized cropped at margins; never conventional subtitles",
+      "Maximum one typographic focal layer per frame, except hairline metadata strip on 12% of shots",
+      "Every text string belongs to the archival lexicon; never quote HeDokiDoki text or reproduce its logo"
+    ]
+  },
+  "framing_tokens": {
+    "full_bleed_center": {
+      "weight": 0.28,
+      "rule": "subject centered within central 45% width, generous dark negative space"
+    },
+    "inner_window": {
+      "weight": 0.21,
+      "rule": "4:3 or 1.85:1 frame floating on matte black at 48-82% canvas width, 1px bone/ash hairline border"
+    },
+    "triptych": {
+      "weight": 0.1,
+      "rule": "3 unequal vertical panels with unequal temporal offsets and occasional halftone/erosion mask on one panel"
+    },
+    "specimen_sheet": {
+      "weight": 0.12,
+      "rule": "bone paper or dark slate tray with 2-5 pinned cells, catalog labels, hairline dividers, live imagery in each cell"
+    },
+    "circular_optic": {
+      "weight": 0.11,
+      "rule": "microscope/telescope circular aperture on black with reticle ticks, azimuth numbers and 1-2 crosshair hairlines"
+    },
+    "negative_strip": {
+      "weight": 0.06,
+      "rule": "horizontal film-strip band with sprocket perforations and edge codes; center frame alive, neighbor frames ghosted"
+    },
+    "deep_field_trace": {
+      "weight": 0.12,
+      "rule": "full dark scene with sparse vector constellation lines, hairline circles and non-intrusive optical readouts"
+    }
+  },
+  "camera_motion_curves": {
+    "linear": {
+      "formula": "u",
+      "use": "objective microscope/survey drift, lateral tracking across plates, constant-rate corridor dolly"
+    },
+    "ease_in": {
+      "formula": "u^2.2",
+      "use": "accelerating suction into aperture or specimen before a snare/glitch cut"
+    },
+    "ease_out": {
+      "formula": "1-(1-u)^3",
+      "use": "impact landing: displaced scale/pan decelerates on kick or downbeat"
+    },
+    "ease_in_out": {
+      "formula": "0.5-0.5*cos(pi*u)",
+      "use": "contemplative orbit of relic, slow harmonic passages, breakdown macro holds"
+    },
+    "exp_reveal": {
+      "formula": "1-exp(-3.5*u)",
+      "use": "logarithmic pull-back revealing scale, Droste aperture opening"
+    },
+    "stepped_detent": {
+      "formula": "floor(u*k)/k",
+      "use": "microscope objective turret steps on discrete snare accents; hold then jump"
+    }
+  },
+  "glitch_tokens": {
+    "forbidden": [
+      "simple RGB channel separation as a look",
+      "generic horizontal bar tear overlay",
+      "unmotivated full-screen white strobe spam"
+    ],
+    "allowed": [
+      {
+        "id": "codec_carcass",
+        "desc": "Real x264 no-keyframe P-frame residue rendered from rapidly intercut collages; ghosts of prior specimens dragged by motion vectors into current image"
+      },
+      {
+        "id": "pframe_feedback",
+        "desc": "Quantized 16x16 macroblock motion propagation + 8x8 DCT-like block quantization; image melts directionally with audio transients"
+      },
+      {
+        "id": "ordered_lattice",
+        "desc": "Bayer 4x4/8x8 ordered dither erosion into spot-color cyanotype/copperplate dot lattice; threshold breathes with high-frequency onset"
+      },
+      {
+        "id": "plate_screen",
+        "desc": "Lithographic spot-color halftone screens at rotated angles (15/45/75 deg) misregistered only inside geometric masks"
+      },
+      {
+        "id": "droste_ingestion",
+        "desc": "Perspective recursive embedding of previous shot's residual frame into current aperture; nested memory window"
+      },
+      {
+        "id": "field_parity",
+        "desc": "Odd/even field temporal mismatch (1-3 frame motion comb) on moving organic textures during fast push"
+      },
+      {
+        "id": "solarize_bleach",
+        "desc": "S-curve solarization and silver emulsion edge darkening with chroma inversion in selected midtones, never hue-rotate gimmick"
+      },
+      {
+        "id": "stereo_lissajous",
+        "desc": "Real stereo L/R phase trace sampled from the exact current audio frame drawn as fine hairline filaments; physical oscilloscope light, not HUD clutter"
+      }
+    ]
+  },
+  "lexicon": {
+    "words": [
+      "RESIDUUM",
+      "ALA",
+      "CINIS",
+      "CORONA",
+      "VESPER",
+      "MYCELIUM",
+      "PHOSPHOR",
+      "ECHOLALIA",
+      "OSSIDA",
+      "NEBULA",
+      "PRAETERITUM",
+      "CHORUS",
+      "NULLA VOX",
+      "MATERIA",
+      "MEMORIA",
+      "SPECULUM",
+      "LUMEN",
+      "CICATRIX",
+      "UMBRA",
+      "AETHER",
+      "POLYPUS",
+      "NERVUS",
+      "CRISTA",
+      "POST LUCEM",
+      "AGAIN",
+      "ALMOST",
+      "STILL",
+      "UNSEEN"
+    ],
+    "codes": [
+      "AE-0",
+      "SPEC. 07-C",
+      "FIG. 12b",
+      "SLIDE 04/19",
+      "LAMBDA 436.2 nm",
+      "GAIN -14.2 dB",
+      "FIELD 03",
+      "PLATE XII",
+      "FRAME 0184R",
+      "ARCHIVE / L-M",
+      "NO CARRIER",
+      "CHORUS II",
+      "ECHOES 6-16"
+    ],
+    "phrases": [
+      "what the wing kept after the sound had left",
+      "an echo is not a second voice; it is the room refusing to forget",
+      "no mouth was found in the aperture",
+      "each cut removes the scaffolding and keeps the tremor",
+      "the specimen opened on the seventh exposure",
+      "light arrives late to its own body",
+      "measured in the dark / between two heartbeats",
+      "残响不是第二个声音",
+      "翅脉里留着未落下的拍点",
+      "标本在第七次曝光时睁眼",
+      "光比它的身体晚到一步",
+      "请勿直视显影液中的回廊"
+    ],
+    "pseudo_binomials": [
+      "Ala residua",
+      "Corona immobilis",
+      "Vespera machinalis",
+      "Mycelium sonans",
+      "Oculus minor",
+      "Chrysalis ex Machina",
+      "Polypus lucidus",
+      "Nervus angelicus",
+      "Lapis vox",
+      "Crista obsoleta"
+    ]
+  }
+}

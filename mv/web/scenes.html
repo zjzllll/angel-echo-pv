@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AE-0 Three.js Worlds</title>
+<style>html,body{margin:0;background:#050607;overflow:hidden;width:100%;height:100%}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1600, H = 680;
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(1);
+renderer.setSize(W,H);
+renderer.setClearColor(0x050607,1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, W/H, 0.05, 500);
+let composer = null, bloom = null, grainPass = null, currentBuilder = null;
+
+const GrainShader = {
+  uniforms: { tDiffuse:{value:null}, uTime:{value:0}, uVig:{value:0.78} },
+  vertexShader:`varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`uniform sampler2D tDiffuse; uniform float uTime; uniform float uVig; varying vec2 vUv;
+  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+  void main(){ vec4 c=texture2D(tDiffuse,vUv); vec2 p=vUv-0.5; float v=smoothstep(0.85,0.22,length(p*vec2(1.0,1.2)));
+  float g=(h(gl_FragCoord.xy+fract(uTime)*97.0)-0.5)*0.035; c.rgb=c.rgb*mix(1.0,v,0.55)+g; gl_FragColor=vec4(c.rgb,1.0); }`
+};
+
+function initComposer(opts={}){
+  if(composer){
+    if(composer.passes) composer.passes.forEach(p=>{ if(p.dispose){ try{p.dispose();}catch(e){} } });
+    if(composer.renderTarget1) composer.renderTarget1.dispose();
+    if(composer.renderTarget2) composer.renderTarget2.dispose();
+  }
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene,camera));
+  bloom = new UnrealBloomPass(new THREE.Vector2(W,H), opts.bloom ?? 0.32, 0.55, 0.78);
+  composer.addPass(bloom);
+  grainPass = new ShaderPass(GrainShader);
+  composer.addPass(grainPass);
+  composer.addPass(new OutputPass());
+}
+
+// Palette & shared materials
+const C = {
+  void:0x050607, carbon:0x11161a, bone:0xd8d2c4, chalk:0xf1efe9, ash:0x7e8991,
+  verd:0x4e7c7a, abyss:0x183d45, amber:0xc67b3c, rust:0x8b432b, cobalt:0x2447b8, sage:0x7e9478, brass:0x9a733b, darkBrass:0x4d3b22
+};
+const M = {
+  bone: new THREE.MeshStandardMaterial({color:C.bone, roughness:0.62, metalness:0.08}),
+  porcelain: new THREE.MeshPhysicalMaterial({color:C.bone, roughness:0.25, metalness:0.05, clearcoat:0.6, clearcoatRoughness:0.2}),
+  brass: new THREE.MeshStandardMaterial({color:C.brass, roughness:0.34, metalness:0.86}),
+  darkBrass: new THREE.MeshStandardMaterial({color:C.darkBrass, roughness:0.48, metalness:0.8}),
+  copper: new THREE.MeshStandardMaterial({color:C.rust, roughness:0.42, metalness:0.78}),
+  verdigris: new THREE.MeshStandardMaterial({color:C.verd, roughness:0.52, metalness:0.45}),
+  iron: new THREE.MeshStandardMaterial({color:0x262c30, roughness:0.38, metalness:0.82}),
+  basalt: new THREE.MeshStandardMaterial({color:0x191c1f, roughness:0.82, metalness:0.08}),
+  ash: new THREE.MeshStandardMaterial({color:C.ash, roughness:0.46, metalness:0.62}),
+  glass: new THREE.MeshPhysicalMaterial({color:0x8aa8a2, roughness:0.08, metalness:0.12, transmission:0.62, thickness:0.7, transparent:true, opacity:0.82, ior:1.46}),
+  darkGlass: new THREE.MeshPhysicalMaterial({color:0x263c40, roughness:0.12, metalness:0.25, transparent:true, opacity:0.68, clearcoat:1}),
+  emissiveBone: new THREE.MeshBasicMaterial({color:0xe9e2d0}),
+  emissiveAmber: new THREE.MeshBasicMaterial({color:0xd9954a})
+};
+
+let root = new THREE.Group();
+scene.add(root);
+let animFns = [];
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const clockT = {t:0, u:0, ease:'linear'};
+const easeVal = (u,mode)=>{
+  u=Math.max(0,Math.min(1,u));
+  if(mode==='ease_in') return Math.pow(u,2.3);
+  if(mode==='ease_out') return 1-Math.pow(1-u,3);
+  if(mode==='ease_in_out') return 0.5-0.5*Math.cos(Math.PI*u);
+  if(mode==='exp') return 1-Math.exp(-3.5*u);
+  return u;
+};
+
+const sharedMats = new Set(Object.values(M));
+function resetScene(){
+  scene.remove(root);
+  root.traverse(o=>{
+    if(o.geometry) o.geometry.dispose();
+    if(o.material && !sharedMats.has(o.material)) o.material.dispose();
+  });
+  root = new THREE.Group(); scene.add(root);
+  animFns = [];
+  renderer.toneMappingExposure = 1.12;
+  scene.fog = new THREE.FogExp2(0x050607, 0.035);
+  scene.environment = envTex;
+  scene.environmentIntensity = 0.38;
+  // standard studio rig, overridden per scene
+  scene.children.filter(o=>o.isLight).forEach(o=>scene.remove(o));
+  const key = new THREE.SpotLight(0xf0dfc0, 520, 120, Math.PI/3.2, 0.55, 1.25);
+  key.position.set(-9,14,14); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xd8d2c4, 2.2); fill.position.set(6,5,14); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x6aa8a2, 4.2); rim.position.set(10,4,-9); scene.add(rim);
+  const warm = new THREE.PointLight(0xc67b3c, 160, 45, 1.5); warm.position.set(5,-4,7); scene.add(warm);
+  const amb = new THREE.HemisphereLight(0x8a969a, 0x0a0c0e, 1.5); scene.add(amb);
+  bloom.strength=0.30;
+}
+
+const dummy = new THREE.Object3D();
+function seeded(s){ let x=s%2147483647; if(x<=0)x+=2147483646; return ()=>{x=(x*16807)%2147483647;return (x-1)/2147483646;}; }
+
+function curveTube(pts, radius, mat, segs=64){
+  const curve = new THREE.CatmullRomCurve3(pts);
+  return new THREE.Mesh(new THREE.TubeGeometry(curve, segs, radius, 6, false), mat);
+}
+
+function gearGeometry(teeth, rOuter, rInner, depth){
+  const s = new THREE.Shape();
+  const N = teeth*2;
+  for(let i=0;i<=N;i++){
+    const a = (i/N)*Math.PI*2;
+    const r = (i%2===0) ? rOuter : rOuter*0.86;
+    const x=Math.cos(a)*r, y=Math.sin(a)*r;
+    if(i===0) s.moveTo(x,y); else s.lineTo(x,y);
+  }
+  const hole = new THREE.Path();
+  hole.absarc(0,0,rInner,0,Math.PI*2,true);
+  s.holes.push(hole);
+  const g = new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:depth*0.12,bevelSize:depth*0.12,bevelSegments:2,curveSegments:12});
+  g.center(); return g;
+}
+
+const builders = {
+  0: ()=>{ // Brass Astrolabe Orrery
+    initComposer({bloom:0.35}); resetScene(); bloom.strength=0.32;
+    const rings=[];
+    for(let i=0;i<16;i++){
+      const r=1.2+i*0.46;
+      const g=new THREE.Group();
+      const tor=new THREE.Mesh(new THREE.TorusGeometry(r,0.035+(i%3)*0.018,12,128), i%4===0?M.bone:(i%3===0?M.copper:M.brass));
+      g.add(tor);
+      // vernier ticks on every other ring
+      if(i%2===0){
+        const n=48; const tickG=new THREE.BoxGeometry(0.012,0.11,0.012);
+        const inst=new THREE.InstancedMesh(tickG,M.brass,n);
+        for(let k=0;k<n;k++){const a=k/n*Math.PI*2; dummy.position.set(Math.cos(a)*r,Math.sin(a)*r,0); dummy.rotation.set(0,0,a-Math.PI/2); dummy.updateMatrix(); inst.setMatrixAt(k,dummy.matrix);}
+        g.add(inst);
+      }
+      g.rotation.set(i*0.37, i*0.51, i*0.23);
+      root.add(g); rings.push(g);
+    }
+    for(let k=0;k<11;k++){
+      const a=k/11*Math.PI*2, r=2.2+k*0.48;
+      const sp=new THREE.Mesh(new THREE.SphereGeometry(0.11+(k%3)*0.04,24,16), k%3===0?M.bone:(k%3===1?M.verdigris:M.copper));
+      sp.position.set(Math.cos(a)*r,Math.sin(a)*r,Math.sin(a*3)*1.5); root.add(sp);
+    }
+    const core=new THREE.Mesh(new THREE.IcosahedronGeometry(0.72,3),M.porcelain); root.add(core);
+    const halo=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.018,8,96),M.emissiveBone); root.add(halo);
+    animFns.push((t,u)=>{
+      rings.forEach((g,i)=>{ g.rotation.x=i*0.37+t*(0.06+0.015*(i%5))*(i%2?1:-1); g.rotation.y=i*0.51+t*0.09; });
+      core.rotation.y=t*0.4; core.rotation.x=t*0.21;
+      const e=easeVal(u,'ease_in_out');
+      const r=12.5-5.5*e;
+      camera.position.set(Math.sin(e*1.8)*r*0.45, Math.cos(e*1.5)*r*0.28, r);
+      camera.lookAt(0,0,0);
+    });
+  },
+  1: ()=>{ // Gothic Bone-Rib Tunnel and Suspended Chrysalis
+    initComposer({bloom:0.4}); resetScene(); scene.fog=new THREE.FogExp2(0x050607,0.045);
+    const archCurvePts=(z)=>{
+      const pts=[];
+      for(let i=0;i<=12;i++){ const a=Math.PI*(i/12); pts.push(new THREE.Vector3(-Math.cos(a)*4.8, Math.sin(a)*6.2-1.5,z)); }
+      return pts;
+    };
+    for(let j=0;j<22;j++){
+      const z=-j*3.2;
+      const rib=curveTube(archCurvePts(z),0.13,j%3===0?M.basalt:M.iron,48); root.add(rib);
+      const inner=curveTube(archCurvePts(z).map(v=>new THREE.Vector3(v.x*0.88,v.y*0.9+0.1,v.z)),0.035,M.verdigris,48); root.add(inner);
+      // side columns
+      for(const sx of [-1,1]){
+        const c=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.24,7,10),M.basalt); c.position.set(sx*4.8,-4,z); root.add(c);
+      }
+    }
+    // organic chrysalis sculpture at deep center
+    const geo=new THREE.SphereGeometry(1.25,64,48);
+    const pos=geo.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i), y=pos.getY(i), z=pos.getZ(i);
+      const th=Math.atan2(z,x);
+      const ripple=1+0.16*Math.sin(th*7+y*4)+0.06*Math.sin(y*14);
+      pos.setXYZ(i,x*ripple*0.8,y*1.85,z*ripple*0.8);
+    }
+    geo.computeVertexNormals();
+    const chrys=new THREE.Mesh(geo,M.porcelain); chrys.position.set(0,1.1,-38); root.add(chrys);
+    // ring suspension wire
+    for(let i=0;i<3;i++){
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(1.7+i*0.42,0.02,8,80),M.brass); ring.position.copy(chrys.position); ring.rotation.set(i*0.8,0.5*i,0); root.add(ring);
+      animFns.push((t)=>{ring.rotation.z=t*0.4*(i+1);});
+    }
+    const haloLight=new THREE.PointLight(0xe6dcc4,45,20,1.5); haloLight.position.set(0,2,-37); scene.add(haloLight);
+    // dark reflective floor
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,120),M.darkGlass); floor.rotation.x=-Math.PI/2; floor.position.set(0,-1.6,-30); root.add(floor);
+    animFns.push((t,u)=>{
+      chrys.rotation.y=t*0.45; chrys.position.y=1.1+0.18*Math.sin(t*1.2);
+      camera.position.set(Math.sin(u*Math.PI)*0.9, 0.5+0.4*Math.sin(u*3), 8-38*easeVal(u,'linear'));
+      camera.lookAt(0,1.0,-40);
+    });
+  },
+  2: ()=>{ // Murmuration of Metallic Needles
+    initComposer({bloom:0.25}); resetScene();
+    const N=3200;
+    const geo=new THREE.ConeGeometry(0.026,0.42,5);
+    const inst=new THREE.InstancedMesh(geo,M.ash,N);
+    const rnd=seeded(208);
+    const seeds=new Float32Array(N*4);
+    for(let i=0;i<N;i++){seeds[i*4]=rnd();seeds[i*4+1]=rnd();seeds[i*4+2]=rnd();seeds[i*4+3]=rnd();}
+    inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    root.add(inst);
+    const up=new THREE.Vector3(0,1,0), vel=new THREE.Vector3();
+    animFns.push((t,u)=>{
+      for(let i=0;i<N;i++){
+        const s0=seeds[i*4],s1=seeds[i*4+1],s2=seeds[i*4+2],s3=seeds[i*4+3];
+        const a=s0*Math.PI*2 + t*(0.45+s1*0.25);
+        const rad=4.0+2.8*Math.sin(a*2.0+t*0.7+s1*3.0)+ (s2-0.5)*2.4;
+        const x=Math.cos(a)*rad*1.35;
+        const z=Math.sin(a)*rad*0.85;
+        const y=(s3-0.5)*4.2 + 1.5*Math.sin(a*3+t*0.9);
+        dummy.position.set(x,y,z);
+        vel.set(-Math.sin(a)*1.4, 0.35*Math.cos(a*3+t), Math.cos(a)*0.9).normalize();
+        dummy.quaternion.setFromUnitVectors(up,vel);
+        dummy.scale.setScalar(0.7+0.8*s1);
+        dummy.updateMatrix(); inst.setMatrixAt(i,dummy.matrix);
+      }
+      inst.instanceMatrix.needsUpdate=true;
+      const e=easeVal(u,'ease_in_out');
+      camera.position.set(Math.sin(e*2.2)*15, 2.5+e*4, Math.cos(e*2.2)*14+6);
+      camera.lookAt(0,0,0);
+    });
+  },
+  3: ()=>{ // Fibonacci Glass Prism Helix
+    initComposer({bloom:0.45}); resetScene(); bloom.strength=0.4;
+    const N=520;
+    const g=new THREE.OctahedronGeometry(0.22,0); g.scale(0.55,1.8,0.55);
+    const inst=new THREE.InstancedMesh(g,M.glass,N); root.add(inst);
+    const wire=new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.23,0), new THREE.MeshBasicMaterial({color:C.verd,wireframe:true,transparent:true,opacity:0.22}), N);
+    root.add(wire);
+    animFns.push((t,u)=>{
+      for(let i=0;i<N;i++){
+        const f=i/N;
+        const a=i*2.39996 + t*0.35;
+        const y=(f-0.5)*22;
+        const r=1.2+3.8*Math.sin(f*Math.PI)+1.2*Math.sin(f*13+t);
+        dummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+        dummy.rotation.set(t*0.5+i,a,t*0.3);
+        dummy.scale.setScalar(0.6+1.1*Math.sin(f*Math.PI));
+        dummy.updateMatrix(); inst.setMatrixAt(i,dummy.matrix);
+        dummy.scale.multiplyScalar(1.03); dummy.updateMatrix(); wire.setMatrixAt(i,dummy.matrix);
+      }
+      inst.instanceMatrix.needsUpdate=true; wire.instanceMatrix.needsUpdate=true;
+      const e=easeVal(u,'ease_in');
+      camera.position.set(Math.cos(t*0.5)*(9-4*e), 11-24*e, Math.sin(t*0.5)*(9-4*e));
+      camera.lookAt(0,11-24*e-2,0);
+    });
+  },
+  4: ()=>{ // Branching Wing Venation Lattice in Space
+    initComposer({bloom:0.28}); resetScene();
+    const veinMat=new THREE.MeshStandardMaterial({color:0xb8a88c,roughness:0.42,metalness:0.45});
+    const glowMat=new THREE.MeshBasicMaterial({color:0x8bb5ad});
+    function branch(p, dir, len, rad, depth, seed){
+      const r=seeded(seed);
+      const end=p.clone().addScaledVector(dir,len);
+      const mid=p.clone().lerp(end,0.5).add(new THREE.Vector3((r()-0.5)*0.5,(r()-0.5)*0.4,(r()-0.5)*0.3));
+      root.add(curveTube([p,mid,end],rad,depth<2?veinMat:(depth===2?M.verdigris:M.darkBrass),18));
+      if(depth<5){
+        for(const side of [-1,1]){
+          const nd=dir.clone().applyAxisAngle(new THREE.Vector3(0,0,1), side*(0.28+r()*0.28)).normalize();
+          branch(end,nd,len*(0.68+r()*0.12),rad*0.66,depth+1,seed*7+side*13+depth);
+        }
+      }
+    }
+    // Membrane silhouette lattice
+    branch(new THREE.Vector3(-10,-1,0), new THREE.Vector3(1,0.12,0).normalize(), 4.2, 0.11, 0, 91);
+    branch(new THREE.Vector3(-10,0.3,0), new THREE.Vector3(1,0.22,0).normalize(), 4.5, 0.10, 0, 37);
+    branch(new THREE.Vector3(-10,-0.4,0), new THREE.Vector3(1,-0.05,0).normalize(), 3.8, 0.08, 1, 71);
+    // secondary cross veins lattice bars
+    for(let i=0;i<90;i++){
+      const x=-8+i*0.19; const h=Math.sin((i/90)*Math.PI)*2.4;
+      root.add(curveTube([new THREE.Vector3(x,-h*0.7,0.05),new THREE.Vector3(x+0.6,h*0.8,0.05)],0.012,M.brass,8));
+    }
+    animFns.push((t,u)=>{
+      const e=easeVal(u,'ease_in_out');
+      camera.position.set(-8+16*e, 0.5+1.4*Math.sin(e*Math.PI), 8.5-2.5*Math.sin(e*Math.PI));
+      camera.lookAt(-7+14*e,0.2,0);
+    });
+  },
+  5: ()=>{ // Breathing Harmonic Porcelain Relic
+    initComposer({bloom:0.25}); resetScene();
+    renderer.toneMappingExposure=0.62; bloom.strength=0.1; scene.environmentIntensity=0.22;
+    const geo=new THREE.SphereGeometry(2,96,72);
+    const base=geo.attributes.position.array.slice();
+    const podMat=new THREE.MeshPhysicalMaterial({color:0x7c766a,roughness:0.42,metalness:0.12,clearcoat:0.4});
+    const mesh=new THREE.Mesh(geo,podMat); root.add(mesh);
+    const inner=new THREE.Mesh(new THREE.SphereGeometry(0.65,48,32),new THREE.MeshBasicMaterial({color:0xd49a52})); root.add(inner);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(3.1,0.035,12,128),M.brass); ring.rotation.x=1.1; root.add(ring);
+    animFns.push((t,u)=>{
+      const p=geo.attributes.position;
+      for(let i=0;i<p.count;i++){
+        const x=base[i*3],y=base[i*3+1],z=base[i*3+2];
+        const theta=Math.atan2(z,x), phi=Math.asin(y/2);
+        const k=1+0.11*Math.sin(theta*6+t*1.3)*Math.cos(phi*8-t*0.8)+0.055*Math.sin(theta*13+phi*9+t*2.2);
+        p.setXYZ(i,x*k*0.88,y*k*1.35,z*k*0.88);
+      }
+      p.needsUpdate=true; geo.computeVertexNormals();
+      mesh.rotation.y=t*0.28;
+      inner.scale.setScalar(0.8+0.25*Math.sin(t*2.1));
+      ring.rotation.z=t*0.3;
+      const e=easeVal(u,'ease_out');
+      const r=10-4.2*e;
+      camera.position.set(Math.sin(t*0.25)*r*0.6, 2.2*Math.sin(t*0.4), r*0.85);
+      camera.lookAt(0,0,0);
+    });
+  },
+  6: ()=>{ // Basalt Monolith Field with Aperture Beam
+    initComposer({bloom:0.3}); resetScene(); scene.fog=new THREE.FogExp2(0x07090a,0.055);
+    const N=96, rnd=seeded(55);
+    const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M.basalt,N);
+    for(let i=0;i<N;i++){
+      const side=(i%2===0)?-1:1;
+      const row=Math.floor(i/2)%8;
+      const z=14-row*5.2+(rnd()-0.5)*0.5;
+      const x=side*(4.2+(Math.floor(i/16))*3.2+rnd()*0.6);
+      const h=7+rnd()*12;
+      dummy.position.set(x,h/2-2,z);
+      dummy.scale.set(1.2+rnd()*1.2,h,2.2+rnd()*1.2);
+      dummy.rotation.set(0,(rnd()-0.5)*0.06,0); dummy.updateMatrix(); inst.setMatrixAt(i,dummy.matrix);
+    }
+    root.add(inst);
+    // central luminous slit far down the avenue + dust points in light
+    const beam=new THREE.Mesh(new THREE.PlaneGeometry(1.15,26),new THREE.MeshBasicMaterial({color:0xf2ead6,transparent:true,opacity:0.85,side:THREE.DoubleSide})); beam.position.set(0,10,-32); root.add(beam);
+    const l=new THREE.PointLight(0xf2ead6,220,55,1.3); l.position.set(0,6,-24); scene.add(l);
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x12181a,roughness:0.16,metalness:0.55})); floor.rotation.x=-Math.PI/2; floor.position.y=-2; root.add(floor);
+    animFns.push((t,u)=>{
+      const e=easeVal(u,'ease_in_out');
+      camera.position.set(Math.sin(u*Math.PI)*0.8, 0.2+3.5*e, 24-30*e);
+      camera.lookAt(0,5,-28);
+    });
+  },
+  7: ()=>{ // 3D Droste Portal Gallery (ease_in suction)
+    initComposer({bloom:0.35}); resetScene();
+    for(let i=0;i<34;i++){
+      const s=Math.pow(0.84,i)*16;
+      const g=new THREE.Group();
+      const th=0.14*s/10;
+      const bars=[[s,th,th,0,s/2,0],[s,th,th,0,-s/2,0],[th,s,th,s/2,0,0],[th,s,th,-s/2,0,0]];
+      bars.forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b[0],b[1],b[2]),i%4===0?M.bone:M.brass); m.position.set(b[3],b[4],b[5]); g.add(m);});
+      g.position.z=-i*3.4;
+      g.rotation.z=Math.sin(i*0.7)*0.08;
+      root.add(g);
+      animFns.push((t)=>{g.rotation.z=Math.sin(i*0.7+t*0.25)*0.12;});
+    }
+    const endGlow=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshBasicMaterial({color:0xdad2bf})); endGlow.position.z=-122; root.add(endGlow);
+    animFns.push((t,u)=>{
+      const e=easeVal(u,'ease_in');
+      const z=12-128*e;
+      camera.position.set(Math.sin(z*0.08)*0.5*(1-e), Math.cos(z*0.07)*0.4*(1-e), z);
+      camera.lookAt(0,0,z-15);
+    });
+  },
+  8: ()=>{ // Coupled Pendulum Wave Array
+    initComposer({bloom:0.2}); resetScene();
+    const N=36, pivots=[];
+    const beam=new THREE.Mesh(new THREE.BoxGeometry(26,0.35,0.45),M.iron); beam.position.set(0,5,0); root.add(beam);
+    for(let i=0;i<N;i++){
+      const x=-12.5+i*(25/(N-1));
+      const L=2.6+i*0.055;
+      const g=new THREE.Group(); g.position.set(x,4.9,0);
+      const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,L,6),M.brass); rod.position.y=-L/2; g.add(rod);
+      const bob=new THREE.Mesh(new THREE.SphereGeometry(0.19,24,16),i%5===0?M.porcelain:M.brass); bob.position.y=-L; g.add(bob);
+      root.add(g); pivots.push({g,L});
+    }
+    animFns.push((t,u)=>{
+      pivots.forEach((p,i)=>{ p.g.rotation.z=0.62*Math.sin(Math.sqrt(9.81/p.L)*t*0.65 + i*0.0); });
+      const e=easeVal(u,'linear');
+      camera.position.set(-15+30*e, 3.5+1.5*Math.sin(u*Math.PI), 13);
+      camera.lookAt(-6+12*e,2.5,0);
+    });
+  },
+  9: ()=>{ // Floating Archival Specimen Cards Conveyor
+    initComposer({bloom:0.2}); resetScene();
+    // Procedural card texture with line art (no text)
+    const cv=document.createElement('canvas'); cv.width=256; cv.height=320;
+    const g=cv.getContext('2d'); g.fillStyle='#cfc8b8'; g.fillRect(0,0,256,320);
+    g.strokeStyle='rgba(25,30,32,0.55)'; g.lineWidth=1.5;
+    for(let j=0;j<5;j++){ g.strokeRect(18+j*3,22+j*4,220-j*6,210-j*4); break; }
+    for(let i=0;i<24;i++){
+      const a=i/24*Math.PI*2; g.beginPath(); g.moveTo(128,130); g.lineTo(128+Math.cos(a)*85,130+Math.sin(a)*70); g.stroke();
+    }
+    g.beginPath(); g.arc(128,130,68,0,Math.PI*2); g.stroke();
+    for(let i=0;i<10;i++){g.beginPath();g.moveTo(30,255+i*4);g.lineTo(100+((i*37)%100),255+i*4);g.stroke();}
+    const tex=new THREE.CanvasTexture(cv);
+    renderer.toneMappingExposure=0.52; bloom.strength=0.05;
+    const cardMat=new THREE.MeshStandardMaterial({map:tex,color:0x9c968a,roughness:0.95,metalness:0.0,side:THREE.DoubleSide});
+    const N=135, rnd=seeded(771), cards=[];
+    for(let i=0;i<N;i++){
+      const m=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.4),cardMat);
+      m.userData={x:(rnd()-0.5)*44,y:(rnd()-0.5)*18,z:(rnd()-0.5)*26,r:rnd()*6,ph:rnd()*10};
+      root.add(m); cards.push(m);
+    }
+    animFns.push((t,u)=>{
+      cards.forEach((m,i)=>{
+        const d=m.userData;
+        m.position.set(d.x+Math.sin(t*0.4+d.ph)*1.5, d.y+Math.sin(t*0.6+d.r)*0.6, d.z);
+        m.rotation.set(Math.sin(t*0.5+d.ph)*0.6, d.r+t*0.35, Math.cos(t*0.4+d.ph)*0.4);
+      });
+      camera.position.set(-16+32*easeVal(u,'linear'), 1.5+Math.sin(t*0.5), 9+2*Math.cos(t*0.4));
+      camera.lookAt(-10+20*u,0,0);
+    });
+  },
+  10: ()=>{ // 3D Mycelium Arbor Tunnel
+    initComposer({bloom:0.35}); resetScene(); scene.fog=new THREE.FogExp2(0x070a09,0.04);
+    const segs=[];
+    const r=seeded(412);
+    for(let b=0;b<26;b++){
+      const a=b/26*Math.PI*2;
+      let p=new THREE.Vector3(Math.cos(a)*6.5,(r()-0.5)*8,-(r()*50));
+      let dir=new THREE.Vector3((r()-0.5)*0.4,(r()-0.5)*0.4,-1).normalize();
+      for(let k=0;k<14;k++){
+        const np=p.clone().addScaledVector(dir,3.5);
+        root.add(curveTube([p,p.clone().lerp(np,0.5).add(new THREE.Vector3((r()-0.5), (r()-0.5),0)),np],0.065*(1-k/18), k%3===0?M.verdigris:M.bone,10));
+        // lateral filaments inward toward tunnel core
+        if(k%3===0){
+          const mid=p.clone().lerp(np,0.5);
+          const inward=new THREE.Vector3(-Math.cos(a),0,0).multiplyScalar(2.5+r()*2);
+          root.add(curveTube([mid,mid.clone().add(inward).add(new THREE.Vector3(0,(r()-0.5)*2,0))],0.022,M.brass,8));
+        }
+        p=np; dir.x+=(r()-0.5)*0.2; dir.y+=(r()-0.5)*0.2; dir.normalize();
+      }
+    }
+    animFns.push((t,u)=>{
+      const z=6-58*easeVal(u,'linear');
+      camera.position.set(Math.sin(z*0.12)*1.2, Math.cos(z*0.1)*1.0, z);
+      camera.lookAt(Math.sin((z-6)*0.12)*1.2, Math.cos((z-6)*0.1), z-10);
+    });
+  },
+  11: ()=>{ // Dark Reliquary Sphere and Orbiting Stone Ring
+    initComposer({bloom:0.4}); resetScene();
+    const sphere=new THREE.Mesh(new THREE.SphereGeometry(2.3,64,48),new THREE.MeshStandardMaterial({color:0x050607,roughness:0.12,metalness:0.9})); root.add(sphere);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(2.38,0.018,8,128),M.emissiveBone); rim.rotation.x=Math.PI/2.3; root.add(rim);
+    const N=700, rnd=seeded(999);
+    const shards=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.13,0),M.iron,N); root.add(shards);
+    const bases=Array.from({length:N},()=>({a:rnd()*Math.PI*2,r:3.5+rnd()*5.5,y:(rnd()-0.5)*1.6,s:0.4+rnd()*1.5,sp:0.08+rnd()*0.22}));
+    const outer=new THREE.Mesh(new THREE.TorusGeometry(6.5,0.03,8,200),M.brass); outer.rotation.x=1.4; root.add(outer);
+    animFns.push((t,u)=>{
+      bases.forEach((b,i)=>{
+        const a=b.a+t*b.sp;
+        dummy.position.set(Math.cos(a)*b.r, b.y+Math.sin(a*3+t*0.5)*0.35, Math.sin(a)*b.r);
+        dummy.rotation.set(a,t*b.sp,a*2); dummy.scale.setScalar(b.s); dummy.updateMatrix(); shards.setMatrixAt(i,dummy.matrix);
+      });
+      shards.instanceMatrix.needsUpdate=true;
+      outer.rotation.z=t*0.18;
+      const e=easeVal(u,'ease_in_out');
+      const a=-0.7+e*1.5, rr=16-3*Math.sin(e*Math.PI);
+      camera.position.set(Math.cos(a)*rr, 5.5*Math.sin(a+0.8), Math.sin(a)*rr);
+      camera.lookAt(0,0,0);
+    });
+  },
+  12: ()=>{ // Hexagonal Smoky Quartz Crystal Cavern
+    initComposer({bloom:0.25}); resetScene(); scene.fog=new THREE.FogExp2(0x080b0c,0.05);
+    function hexCrystal(r,h){
+      const g1=new THREE.CylinderGeometry(r,r,h,6,1,false);
+      const g2=new THREE.ConeGeometry(r,r*1.15,6);
+      const grp=new THREE.Group();
+      const a=new THREE.Mesh(g1,M.darkGlass); a.position.y=h/2; grp.add(a);
+      const b=new THREE.Mesh(g2,M.glass); b.position.y=h+r*0.575; grp.add(b);
+      const edges=new THREE.LineSegments(new THREE.EdgesGeometry(g1),new THREE.LineBasicMaterial({color:0x9dbab2,transparent:true,opacity:0.28})); edges.position.y=h/2; grp.add(edges);
+      return grp;
+    }
+    const rnd=seeded(717), cs=[];
+    for(let i=0;i<85;i++){
+      const c=hexCrystal(0.6+rnd()*1.1, 4+rnd()*9);
+      const side=i%2?1:-1;
+      c.position.set(side*(2.4+rnd()*7),(rnd()-0.5)*8, -i*0.9+8);
+      c.rotation.set((rnd()-0.5)*0.6, rnd()*Math.PI, side*(-0.3-rnd()*0.6));
+      root.add(c); cs.push(c);
+    }
+    animFns.push((t,u)=>{
+      const z=18-72*easeVal(u,'linear');
+      camera.position.set(Math.sin(z*0.1)*0.9, Math.sin(z*0.07)*1.3, z);
+      camera.lookAt(Math.sin((z-8)*0.1)*0.9,0,z-12);
+    });
+  },
+  13: ()=>{ // Interlocking Clockwork Gear Tower
+    initComposer({bloom:0.25}); resetScene();
+    const gears=[]; const rnd=seeded(333);
+    for(let i=0;i<38;i++){
+      const teeth=12+((i*7)%28);
+      const ro=0.7+teeth*0.055;
+      const g=new THREE.Mesh(gearGeometry(teeth,ro,ro*0.22,0.22), i%5===0?M.verdigris:(i%3===0?M.brass:M.darkBrass));
+      const col=i%5, row=Math.floor(i/5);
+      g.position.set((col-2)*3.4 + (row%2)*0.9, (row-3)*2.5, (i%3-1)*0.35);
+      g.userData={speed:(i%2?1:-1)*(12/teeth)*0.55, ph:rnd()*3};
+      root.add(g); gears.push(g);
+    }
+    const back=new THREE.Mesh(new THREE.BoxGeometry(26,24,0.3),M.basalt); back.position.z=-1.2; root.add(back);
+    animFns.push((t,u)=>{
+      gears.forEach(g=>{g.rotation.z=g.userData.ph+t*g.userData.speed;});
+      const e=easeVal(u,'ease_in_out');
+      camera.position.set(-7+14*e, 4*Math.sin(e*Math.PI*2), 13-3*Math.sin(e*Math.PI));
+      camera.lookAt(-2+6*e,0,0);
+    });
+  },
+  14: ()=>{ // Chladni 3D Vibrating Sand Sheet (40k points)
+    initComposer({bloom:0.15}); resetScene();
+    const N=28000, pos=new Float32Array(N*3), seeds=new Float32Array(N*2);
+    const rnd=seeded(81);
+    for(let i=0;i<N;i++){seeds[i*2]=(rnd()-0.5)*17;seeds[i*2+1]=(rnd()-0.5)*17;}
+    const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:C.bone,size:0.055,transparent:true,opacity:0.92})); root.add(pts);
+    const plate=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshStandardMaterial({color:0x0c0f11,roughness:0.65,metalness:0.4})); plate.rotation.x=-Math.PI/2; plate.position.y=-0.1; root.add(plate);
+    animFns.push((t,u)=>{
+      const a=3.0+Math.round(1.2+Math.sin(t*0.28)), b=5.0+Math.round(1.5+Math.cos(t*0.23));
+      const linesN=18;
+      for(let i=0;i<N;i++){
+        const ln=i%linesN;
+        const s=(Math.floor(i/linesN)/(N/linesN)-0.5)*22.0;
+        const dir=(ln%2===0)?1:-1;
+        const per=2*Math.PI/a;
+        const kOff=(Math.floor(ln/2)-(linesN/4))*per;
+        const u = dir*(b/a)*s*0.32 + kOff;
+        const v = s*0.32;
+        const th = 0.32*Math.sin(t*0.18) + 0.18*Math.sin(u*0.3);
+        const x = u*Math.cos(th) - v*Math.sin(th);
+        const z = u*Math.sin(th) + v*Math.cos(th);
+        const jit=Math.sin(t*9.0+i*1.7)*0.025;
+        pos[i*3]=x+jit; pos[i*3+1]=0.03+0.12*Math.abs(Math.sin(u*a*0.5+dir*v*b*0.5))*(0.5+0.5*Math.sin(t*4)); pos[i*3+2]=z+jit;
+      }
+      geo.attributes.position.needsUpdate=true;
+      const e=easeVal(u,'ease_in_out');
+      camera.position.set(12*Math.cos(e*1.8), 12-4*e, 12*Math.sin(e*1.8)+8);
+      camera.lookAt(0,0,0);
+    });
+  },
+  15: ()=>{ // Mobius Linked Ring Chain
+    initComposer({bloom:0.25}); resetScene();
+    const N=160, links=[];
+    for(let i=0;i<N;i++){
+      const m=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.055,10,28),i%7===0?M.bone:(i%2?M.brass:M.verdigris));
+      root.add(m); links.push(m);
+    }
+    animFns.push((t,u)=>{
+      links.forEach((m,i)=>{
+        const f=i/N, a=f*Math.PI*4+t*0.35;
+        const R=5+1.3*Math.sin(a*2+t*0.4);
+        m.position.set(Math.cos(a*0.5)*R, Math.sin(a*0.5)*R*0.55, Math.sin(a)*3.2);
+        m.rotation.set(a*0.5+Math.PI/2*(i%2),a,t*0.2);
+      });
+      const e=easeVal(u,'ease_in_out');
+      camera.position.set(Math.sin(e*2.6)*10.5, 4.2*Math.cos(e*2.0), Math.cos(e*2.6)*9.5+3);
+      camera.lookAt(0,0,0);
+    });
+  },
+  16: ()=>{ // Inverted Organ-Pipe Mandala Cathedral
+    initComposer({bloom:0.35}); resetScene();
+    const N=180, rnd=seeded(611);
+    const pipes=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.24,0.24,1,14),M.brass,N);
+    for(let i=0;i<N;i++){
+      const a=i*2.39996, r=Math.sqrt(i)*0.85+1.2;
+      const h=3+18*(1-Math.min(1,r/14))+rnd()*2.5;
+      dummy.position.set(Math.cos(a)*r, 14-h/2, Math.sin(a)*r);
+      dummy.scale.set(1,h,1); dummy.rotation.set(0,0,0); dummy.updateMatrix(); pipes.setMatrixAt(i,dummy.matrix);
+    }
+    root.add(pipes);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(4.5,0.12,16,96),new THREE.MeshBasicMaterial({color:0xe9e0cc})); ring.rotation.x=Math.PI/2; ring.position.y=0.5; root.add(ring);
+    const under=new THREE.PointLight(0xd6ccb8,80,40,1.2); under.position.set(0,-2,0); scene.add(under);
+    animFns.push((t,u)=>{
+      const e=easeVal(u,'ease_out');
+      const y=-14+10*e;
+      camera.position.set(Math.sin(e*2)*12, y, Math.cos(e*2)*12);
+      camera.lookAt(0,4,0);
+    });
+  },
+  17: ()=>{ // Nested Mechanical Wireframe Bloom
+    initComposer({bloom:0.45}); resetScene();
+    const cages=[];
+    for(let i=0;i<28;i++){
+      const geo=new THREE.IcosahedronGeometry(1+i*0.28, 1+(i%3));
+      const wire=new THREE.LineSegments(new THREE.WireframeGeometry(geo),new THREE.LineBasicMaterial({color:i%4===0?0xd8d2c4:0x6b8f8a,transparent:true,opacity:0.32}));
+      root.add(wire); cages.push(wire);
+    }
+    animFns.push((t,u)=>{
+      cages.forEach((c,i)=>{
+        const s=1+0.22*Math.sin(t*1.4-i*0.32);
+        c.scale.set(s,s*(0.8+0.3*Math.cos(t+i*0.2)),s);
+        c.rotation.set(t*0.1+i*0.12,t*0.16-i*0.18,t*0.06+i*0.05);
+      });
+      const e=easeVal(u,'ease_out');
+      const r=18-11*e;
+      camera.position.set(Math.sin(t*0.2)*3,r*0.5,r);
+      camera.lookAt(0,0,0);
+    });
+  },
+  18: ()=>{ // Obsidian Gerstner Wave Sheet
+    initComposer({bloom:0.28}); resetScene();
+    const geo=new THREE.PlaneGeometry(60,30,220,110); geo.rotateX(-Math.PI/2);
+    const base=geo.attributes.position.array.slice();
+    const mat=new THREE.MeshPhysicalMaterial({color:0x101719,roughness:0.09,metalness:0.7,clearcoat:1,clearcoatRoughness:0.06});
+    const surf=new THREE.Mesh(geo,mat); root.add(surf);
+    // overhead light strips reflected in liquid
+    scene.environmentIntensity=0.65; renderer.toneMappingExposure=1.35;
+    for(let i=0;i<7;i++){
+      const bright=new THREE.MeshBasicMaterial({color:new THREE.Color(2.4,2.3,2.1)});
+      const strip=new THREE.Mesh(new THREE.BoxGeometry(36,0.02,0.035),bright);
+      strip.position.set(0,7.5, -14+i*4.6); root.add(strip);
+    }
+    animFns.push((t,u)=>{
+      const p=geo.attributes.position;
+      for(let i=0;i<p.count;i++){
+        const x=base[i*3], z=base[i*3+2];
+        const y=0.65*Math.sin(x*0.42+t*1.2+z*0.3)+0.42*Math.sin(x*0.85-z*0.7-t*1.6)+0.25*Math.cos(z*1.3+x*0.2+t*2.1);
+        p.setY(i,y);
+      }
+      p.needsUpdate=true; geo.computeVertexNormals();
+      const e=easeVal(u,'linear');
+      camera.position.set(-14+28*e, 1.55+0.25*Math.sin(t), 6.2);
+      camera.lookAt(-6+12*e,0.2,-1.5);
+    });
+  },
+  19: ()=>{ // Endless Museum Specimen Drawer Wall
+    initComposer({bloom:0.2}); resetScene(); scene.fog=new THREE.FogExp2(0x050607,0.045);
+    const NX=26, NY=10, N=NX*NY;
+    const boxes=new THREE.InstancedMesh(new THREE.BoxGeometry(1.4,0.95,1.6),M.iron,N);
+    const fronts=new THREE.InstancedMesh(new THREE.BoxGeometry(1.25,0.8,0.06),M.basalt,N);
+    const pulls=new THREE.InstancedMesh(new THREE.TorusGeometry(0.12,0.025,8,16),M.brass,N);
+    const labels=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.46,0.14),M.bone,N);
+    boxes.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    root.add(boxes,fronts,pulls,labels);
+    animFns.push((t,u)=>{
+      let k=0;
+      for(let j=0;j<NY;j++) for(let i=0;i<NX;i++){
+        const wave=Math.pow(0.5+0.5*Math.sin(i*0.42+j*0.55-t*2.2),8);
+        const zOpen=wave*2.1;
+        const x=(i-NX/2)*1.65, y=(j-NY/2)*1.18;
+        dummy.rotation.set(0,0,0); dummy.scale.set(1,1,1);
+        dummy.position.set(x,y,zOpen); dummy.updateMatrix(); boxes.setMatrixAt(k,dummy.matrix);
+        dummy.position.set(x,y,zOpen+0.83); dummy.updateMatrix(); fronts.setMatrixAt(k,dummy.matrix);
+        dummy.position.set(x,y-0.18,zOpen+0.87); dummy.updateMatrix(); pulls.setMatrixAt(k,dummy.matrix);
+        dummy.position.set(x,y+0.2,zOpen+0.865); dummy.updateMatrix(); labels.setMatrixAt(k,dummy.matrix);
+        k++;
+      }
+      boxes.instanceMatrix.needsUpdate=true; fronts.instanceMatrix.needsUpdate=true; pulls.instanceMatrix.needsUpdate=true; labels.instanceMatrix.needsUpdate=true;
+      camera.position.set(-18+36*easeVal(u,'linear'), 2.5*Math.sin(u*Math.PI), 14);
+      camera.lookAt(-8+18*u,0,0);
+    });
+  },
+  20: ()=>{ // Curved Meteor Reliquary Shower with Ribbon Trails
+    initComposer({bloom:0.55}); resetScene(); bloom.strength=0.48;
+    const N=650, rnd=seeded(404);
+    const ge=new THREE.CylinderGeometry(0.012,0.05,1,5);
+    const inst=new THREE.InstancedMesh(ge,M.emissiveAmber,N); root.add(inst);
+    const data=Array.from({length:N},()=>({a:rnd()*Math.PI*2,r:4+rnd()*18,ph:rnd(),sp:0.25+rnd()*0.7,y:(rnd()-0.5)*14}));
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(4.4,0.14,16,96),M.copper); ring.rotation.x=0.7; root.add(ring);
+    animFns.push((t,u)=>{
+      data.forEach((d,i)=>{
+        const f=(d.ph+t*d.sp*0.22)%1;
+        const rr=d.r*(1-f)+2.5*f;
+        const a=d.a+f*1.8;
+        dummy.position.set(Math.cos(a)*rr, d.y*(1-f*0.7)+Math.sin(a*2)*2, Math.sin(a)*rr);
+        dummy.scale.set(1,1.2+f*4,1);
+        dummy.lookAt(0,0,0); dummy.rotateX(Math.PI/2);
+        dummy.updateMatrix(); inst.setMatrixAt(i,dummy.matrix);
+      });
+      inst.instanceMatrix.needsUpdate=true;
+      ring.rotation.z=t*0.4;
+      const e=easeVal(u,'ease_in_out');
+      camera.position.set(Math.cos(e*3)*17, 8*Math.sin(e*2), Math.sin(e*3)*17+8);
+      camera.lookAt(0,0,0);
+    });
+  },
+  21: ()=>{ // Eroded Menger Sponge Monolith
+    initComposer({bloom:0.2}); resetScene(); scene.fog=new THREE.FogExp2(0x050607,0.035);
+    const boxes=[];
+    function rec(x,y,z,s,d){
+      if(d===0){boxes.push([x,y,z,s]); return;}
+      for(let ix=-1;ix<=1;ix++)for(let iy=-1;iy<=1;iy++)for(let iz=-1;iz<=1;iz++){
+        const zeros=(ix===0?1:0)+(iy===0?1:0)+(iz===0?1:0);
+        if(zeros>=2) continue;
+        if(d===3 && Math.abs(ix)+Math.abs(iy)>1 && (x*y*z)%2===0) continue; // asymmetric erosion
+        rec(x+ix*s/3,y+iy*s/3,z+iz*s/3,s/3,d-1);
+      }
+    }
+    rec(0,0,0,9,3);
+    const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M.basalt,boxes.length);
+    const brassInst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M.darkBrass,Math.floor(boxes.length/7)+1);
+    let bk=0;
+    boxes.forEach((b,i)=>{
+      dummy.position.set(b[0],b[1],b[2]); dummy.scale.setScalar(b[3]*0.96); dummy.rotation.set(0,0,0); dummy.updateMatrix();
+      inst.setMatrixAt(i,dummy.matrix);
+      if(i%7===0 && bk<brassInst.count){dummy.scale.multiplyScalar(1.03);dummy.updateMatrix();brassInst.setMatrixAt(bk++,dummy.matrix);}
+    });
+    brassInst.count=bk;
+    root.add(inst,brassInst);
+    animFns.push((t,u)=>{
+      const e=easeVal(u,'ease_in_out');
+      const a=0.6+e*1.7, r=18-6*e;
+      camera.position.set(Math.cos(a)*r, 5+6*Math.sin(e*Math.PI), Math.sin(a)*r);
+      camera.lookAt(0,0,0);
+    });
+  },
+  22: ()=>{ // Solar Corona Magnetic Loop Particle Halo
+    initComposer({bloom:0.6}); resetScene(); bloom.strength=0.52;
+    const N=48000, pos=new Float32Array(N*3), col=new Float32Array(N*3);
+    const rnd=seeded(12345);
+    for(let i=0;i<N;i++){
+      const loop=Math.floor(rnd()*140)/140*Math.PI*2;
+      const s=rnd(); // along dipole field line
+      const phi=(s-0.5)*Math.PI*0.92;
+      const L=3.1+(rnd()*2.2);
+      const r=L/(Math.cos(phi)*Math.cos(phi)+0.06);
+      const x=Math.cos(phi)*r, y=Math.sin(phi)*r*0.9;
+      const jitter=(rnd()-0.5)*0.18;
+      pos[i*3]=x*Math.cos(loop)-jitter*Math.sin(loop);
+      pos[i*3+1]=y;
+      pos[i*3+2]=x*Math.sin(loop)+jitter*Math.cos(loop);
+      const warm=0.35+0.65*s;
+      col[i*3]=0.85*warm+0.15; col[i*3+1]=0.72*warm+0.18; col[i*3+2]=0.55*warm+0.2;
+    }
+    const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3)); geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:0.075,vertexColors:true,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false})); root.add(pts);
+    const disc=new THREE.Mesh(new THREE.SphereGeometry(2.85,64,48),new THREE.MeshBasicMaterial({color:0x030405})); root.add(disc);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(2.9,0.025,8,128),M.emissiveBone); root.add(ring);
+    animFns.push((t,u)=>{
+      pts.rotation.y=t*0.09;
+      const e=easeVal(u,'ease_in');
+      const r=15-5*e;
+      camera.position.set(Math.sin(e*1.4)*4, 2+10*e, r);
+      camera.lookAt(0,0,0);
+    });
+  },
+  23: ()=>{ // Fractured Mirror Halo Rearranging Ring <-> Wings
+    initComposer({bloom:0.3}); resetScene(); bloom.strength=0.28;
+    // environment gradient via large room lights
+    scene.environmentIntensity=1.25; renderer.toneMappingExposure=1.2;
+    const shards=[];
+    for(let i=0;i<84;i++){
+      const shape=new THREE.Shape();
+      const w=0.25+(i%5)*0.09;
+      shape.moveTo(-w,-1.5); shape.lineTo(w*0.8,-1.4); shape.lineTo(w*1.1,1.2); shape.lineTo(-w*0.6,1.6); shape.closePath();
+      const g=new THREE.ExtrudeGeometry(shape,{depth:0.08,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.03,bevelSegments:1});
+      g.center();
+      const m=new THREE.MeshPhysicalMaterial({color:i%6===0?0xd8d2c4:0x77888c,roughness:0.1,metalness:0.95,clearcoat:1});
+      const mesh=new THREE.Mesh(g,m); root.add(mesh); shards.push(mesh);
+    }
+    animFns.push((t,u)=>{
+      const morph=0.5-0.5*Math.cos(u*Math.PI*2);
+      shards.forEach((m,i)=>{
+        const f=i/84;
+        // ring position
+        const a=f*Math.PI*2+t*0.14;
+        const rx=Math.cos(a)*5.2, ry=Math.sin(a)*5.2;
+        // wing-like elliptical fan position
+        const side=i%2?1:-1, k=Math.floor(i/2)/(shards.length/2);
+        const wx=side*(0.8+Math.sin(k*Math.PI)*6.8), wy=(0.5-k)*5.5+Math.sin(k*9+t)*0.5;
+        m.position.set(rx*(1-morph)+wx*morph, ry*(1-morph)+wy*morph, Math.sin(f*12+t)*0.8*morph);
+        m.rotation.set(morph*(k-0.5)*1.4, a+t*0.3*(1-morph), morph*side*0.8);
+      });
+      camera.position.set(Math.sin(t*0.25)*6, 1.2*Math.cos(t*0.3), 14-2*Math.sin(u*Math.PI));
+      camera.lookAt(0,0,0);
+    });
+  }
+};
+
+const sceneMeta = [
+  ["astrolabe_orrery","ease_in_out"], ["gothic_bone_tunnel","linear"], ["murmuration_needles","ease_in_out"],
+  ["prism_fibonacci_helix","ease_in"], ["wing_venation_lattice","ease_in_out"], ["harmonic_chrysalis","ease_out"],
+  ["basalt_monolith_beam","ease_in_out"], ["droste_portal_suction","ease_in"], ["pendulum_wave_array","linear"],
+  ["specimen_cards_flight","linear"], ["mycelium_tunnel","linear"], ["orbiting_relic_ring","ease_in_out"],
+  ["smoky_quartz_cavern","linear"], ["clockwork_gear_tower","ease_in_out"], ["chladni_sand_3d","ease_in_out"],
+  ["mobius_link_chain","ease_in_out"], ["inverted_organ_mandala","ease_out"], ["wireframe_bloom","ease_out"],
+  ["obsidian_liquid_waves","linear"], ["specimen_drawer_wall","linear"], ["meteor_relic_shower","ease_in_out"],
+  ["menger_ruins","ease_in_out"], ["corona_magnetic_halo","ease_in"], ["fractured_mirror_wings","ease_in_out"]
+];
+
+window.setupScene = function(idx){
+  builders[idx]();
+  // ensure lights added by resetScene remain in scene (builders call resetScene after initComposer -> render pass references scene object fine)
+  return {w:W,h:H,meta:sceneMeta[idx]};
+};
+
+window.renderFrame = function(localT, u){
+  for(const f of animFns) f(localT,u);
+  grainPass.uniforms.uTime.value = localT;
+  composer.render();
+  renderer.getContext().finish();
+  return renderer.domElement.toDataURL('image/jpeg',0.96);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+* text=auto
+*.aep binary
+*.blend binary
+*.npy binary
+*.npz binary
+*.mp4 binary
+*.webm binary
+*.png binary
+*.jpg binary
+*.jsx text eol=crlf

@@ -1,0 +1,113 @@
+{
+  "offset_track_minus_ref": 0.033333,
+  "bpm_double": 190,
+  "bpm_half": 95,
+  "beat_sec": 0.3157894736842105,
+  "sixteenth_sec": 0.07894736842105263,
+  "shots": 294,
+  "cuts": 293,
+  "frames_p10_p25_p50_p75_p90": [
+    2.0,
+    3.0,
+    7.0,
+    14.0,
+    24.0
+  ],
+  "share_1_to_4_frames": 0.3822525597269625,
+  "share_under_6_frames": 0.46075085324232085,
+  "share_under_12_frames": 0.658703071672355,
+  "cut_to_16th_median_ms": 20.79020574162725,
+  "cut_to_16th_within_20ms": 0.4641638225255973,
+  "cut_to_16th_within_30ms": 0.8054607508532423,
+  "cut_to_beat_within_40ms": 0.2832764505119454,
+  "brightness_mean": 0.15065416481760996,
+  "dark_frame_share": 0.527811004784689,
+  "white_flash_share": 0.0026913875598086126,
+  "center_edge_edgecontrast_mean": 0.08734515135076834,
+  "bins_10s": [
+    {
+      "range": "0-10",
+      "cuts": 16,
+      "median_frames": 4.5,
+      "min_frames": 3
+    },
+    {
+      "range": "10-20",
+      "cuts": 18,
+      "median_frames": 6.5,
+      "min_frames": 2
+    },
+    {
+      "range": "20-30",
+      "cuts": 13,
+      "median_frames": 16.0,
+      "min_frames": 2
+    },
+    {
+      "range": "30-40",
+      "cuts": 20,
+      "median_frames": 8.0,
+      "min_frames": 3
+    },
+    {
+      "range": "40-50",
+      "cuts": 28,
+      "median_frames": 8.5,
+      "min_frames": 2
+    },
+    {
+      "range": "50-60",
+      "cuts": 26,
+      "median_frames": 7.0,
+      "min_frames": 2
+    },
+    {
+      "range": "60-70",
+      "cuts": 16,
+      "median_frames": 11.0,
+      "min_frames": 2
+    },
+    {
+      "range": "70-80",
+      "cuts": 22,
+      "median_frames": 8.5,
+      "min_frames": 2
+    },
+    {
+      "range": "80-90",
+      "cuts": 24,
+      "median_frames": 9.0,
+      "min_frames": 2
+    },
+    {
+      "range": "90-100",
+      "cuts": 24,
+      "median_frames": 7.5,
+      "min_frames": 2
+    },
+    {
+      "range": "100-110",
+      "cuts": 31,
+      "median_frames": 6.0,
+      "min_frames": 2
+    },
+    {
+      "range": "110-120",
+      "cuts": 38,
+      "median_frames": 3.0,
+      "min_frames": 2
+    },
+    {
+      "range": "120-130",
+      "cuts": 6,
+      "median_frames": 7.5,
+      "min_frames": 2
+    },
+    {
+      "range": "130-140",
+      "cuts": 11,
+      "median_frames": 10.0,
+      "min_frames": 2
+    }
+  ]
+}

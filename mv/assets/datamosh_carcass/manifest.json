@@ -1,0 +1,58 @@
+[
+  {
+    "id": "carcass_00",
+    "path": "mv/assets/datamosh_carcass/carcass_00.npy",
+    "frames": 96,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "carcass_01",
+    "path": "mv/assets/datamosh_carcass/carcass_01.npy",
+    "frames": 96,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "carcass_02",
+    "path": "mv/assets/datamosh_carcass/carcass_02.npy",
+    "frames": 96,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "carcass_03",
+    "path": "mv/assets/datamosh_carcass/carcass_03.npy",
+    "frames": 96,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "carcass_04",
+    "path": "mv/assets/datamosh_carcass/carcass_04.npy",
+    "frames": 96,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "carcass_05",
+    "path": "mv/assets/datamosh_carcass/carcass_05.npy",
+    "frames": 96,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "carcass_06",
+    "path": "mv/assets/datamosh_carcass/carcass_06.npy",
+    "frames": 96,
+    "w": 1280,
+    "h": 544
+  },
+  {
+    "id": "carcass_07",
+    "path": "mv/assets/datamosh_carcass/carcass_07.npy",
+    "frames": 96,
+    "w": 1280,
+    "h": 544
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "total_shots": 851,
+  "total_frames": 7180,
+  "duration_seconds": 299.1666666666667,
+  "duration_bins": {
+    "1-2f": 102,
+    "3-4f": 253,
+    "5-8f": 256,
+    "9-15f": 163,
+    "16-31f": 66,
+    "32f+": 11
+  },
+  "median_shot_frames": 7.0,
+  "mean_shot_frames": 8.44,
+  "close_family_repeats_vs_rule": 0,
+  "max_moss_uses_main": 2,
+  "moss_distinct_used_main": 102,
+  "max_archive_uses_main": 2,
+  "archive_distinct_used_main": 91,
+  "repeated_word_mode_pairs": {},
+  "repeated_phrases": {},
+  "framing_counts": {
+    "full_bleed_center": 370,
+    "inner_window": 165,
+    "deep_field_trace": 86,
+    "circular_optic": 94,
+    "triptych": 66,
+    "specimen_sheet": 48,
+    "negative_strip": 22
+  },
+  "grade_counts": {
+    "natural": 356,
+    "verdigris": 113,
+    "negative": 30,
+    "silver": 139,
+    "engrave": 87,
+    "amber_oxide": 106,
+    "blueprint": 20
+  },
+  "curve_counts": {
+    "linear|push_in": 117,
+    "linear|crane_up": 31,
+    "ease_out|pull_out": 70,
+    "exp|pull_out": 71,
+    "linear|truck_right": 63,
+    "ease_out|push_in": 163,
+    "ease_in|push_in": 70,
+    "ease_in_out|pull_out": 99,
+    "ease_in_out|orbit": 54,
+    "linear|truck_left": 72,
+    "linear|None": 7,
+    "stepped|detent": 34
+  },
+  "glitch_counts": {
+    "none": 558,
+    "spot_screen": 34,
+    "field_parity": 19,
+    "ifdrop_layer": 43,
+    "pframe_mosh": 125,
+    "bayer_lattice": 44,
+    "solarize_bleach": 12,
+    "droste": 16
+  },
+  "distinct_families_main": 267,
+  "cuts_on_16th_grid_within_30ms_pct_ref80_5": 88.0,
+  "cross_shot_mosh_chains": 22
+}

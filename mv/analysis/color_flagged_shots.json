@@ -1,0 +1,38 @@
+[
+  {
+    "f0": 484,
+    "f1": 490,
+    "kind": "glsl",
+    "sid": "glsl_02_0_ferrofluid",
+    "grade": "natural",
+    "glitch": "none",
+    "exposure": 0.28,
+    "luma_cap": 0.09,
+    "framing": "circular_optic",
+    "ch": "Pre-impact breath"
+  },
+  {
+    "f0": 6834,
+    "f1": 6847,
+    "kind": "blender",
+    "sid": "hero06_ferro_spire",
+    "grade": "silver",
+    "glitch": "none",
+    "exposure": 1.05,
+    "luma_cap": 0.15,
+    "framing": "inner_window",
+    "ch": "Coda pre-bridge"
+  },
+  {
+    "f0": 7044,
+    "f1": 7080,
+    "kind": "footage",
+    "sid": "fungus_timelapse_002b",
+    "grade": "silver",
+    "glitch": "none",
+    "exposure": 0.38,
+    "luma_cap": 0.14,
+    "framing": "circular_optic",
+    "ch": "Coda Reverb Null"
+  }
+]

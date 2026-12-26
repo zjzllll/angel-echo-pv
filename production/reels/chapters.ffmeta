@@ -1,0 +1,33 @@
+;FFMETADATA1
+title=Angel Echo | A Sounding in Six Parts
+artist=Silentroom
+[CHAPTER]
+TIMEBASE=1/30
+START=0
+END=1212
+title=The Sounding
+[CHAPTER]
+TIMEBASE=1/30
+START=1212
+END=2424
+title=Dry Baptism
+[CHAPTER]
+TIMEBASE=1/30
+START=2424
+END=3637
+title=A Living Alphabet
+[CHAPTER]
+TIMEBASE=1/30
+START=3637
+END=4849
+title=The Choir
+[CHAPTER]
+TIMEBASE=1/30
+START=4849
+END=7275
+title=The Breach
+[CHAPTER]
+TIMEBASE=1/30
+START=7275
+END=8976
+title=Afterimage
