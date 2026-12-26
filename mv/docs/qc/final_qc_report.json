@@ -1,0 +1,26 @@
+{
+  "file": "out/Silentroom_Angel_Echo_MV_ReliquaryOfResidualLight_1920x816.mp4",
+  "size_mb": 1311.26,
+  "decoded_video_frames": 7180,
+  "expected_frames": 7180,
+  "video_duration_s": 299.125,
+  "audio_duration_s": 299.115,
+  "mean_luma": 0.1286,
+  "audio_sync_lag_ms": 0.0,
+  "audio_corr": 0.99978,
+  "freeze_runs_ge_1s": [
+    [
+      295.0,
+      299.17,
+      98
+    ]
+  ],
+  "dark_runs_lt0.012_ge_2s": [
+    [
+      295.0,
+      299.17,
+      4.17
+    ]
+  ],
+  "qc_sheet": "docs/qc/final_qc_overview_sheet.jpg"
+}

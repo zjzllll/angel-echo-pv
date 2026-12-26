@@ -1,4 +1,4 @@
-> 公开版请先看[仓库说明](../README.md)和[实际发布的素材清单](assets/CREDITS.md)。下文保留原工程记录，部分路径和输出仅存在于制作环境。
+> 公开版请先看[仓库说明](../README.md)和[实际发布的素材清单](assets/CREDITS.md)。**开箱即可看全片无声预览**：[`previews/Reliquary.mp4`](../previews/Reliquary.mp4)（已替换早期 20 秒节选）；交互查看器 `storyboard/storyboard_viewer.html` 内嵌播放器并可按镜头跳转。
 
 # Silentroom — Angel Echo · 全曲 MV 工程《残光圣物匣 / Reliquary of Residual Light》
 
@@ -61,24 +61,41 @@
   - Ch XII 白垩极昼渐亮（曝光与亮度上限逐镜抬升）→ 帧 5768–5771 三帧纯骨白闪 → 240.458s 崩塌暗碎片与黑呼吸 → 243.333s 崩黑风暴；
   - Coda 混响长退 + 双行极小署名 + 收缩圆窗曝光淡出 → **295.0s 起纯黑对齐原曲数字静音**。
 
-## 7. 原工作区的渲染命令（在 `仓库根目录` 下执行）
+## 7. 公开仓库直接重渲（开箱即用，已补齐运动素材 MP4 缓存）
+
+本仓库已收录发布版 852 个镜头所需的全部素材：
+- 108 张原创 MOSS 底片（`assets/moss/`）、119 张公共领域档案图（`assets/archive_stills/`）；
+- **全部运动源的 MP4 帧缓存**（`assets/*/clips/*.mp4`）：24 个 GLSL 物理光学世界、24 个 Three.js 场景、8 个 Blender 英雄场景、37 段 CC/公共领域实拍窗口（含 `extra_sources` 标本格用到的全部 ID）、10 条真删 I 帧 Datamosh 序列。各 `manifest.json` 已通过 `video_path` 指向它们，引擎在没有 `.npy` 时会自动从 MP4 解码（带每进程 2 条的 LRU 内存上限）；若你本地重新生成了同名 `.npy`，引擎优先使用无损内存映射。
+
+在**仓库根目录**执行（Python 3.12，依赖 `numpy opencv-python pillow librosa imageio-ffmpeg av scipy`）：
+
 ```bash
-# 1) 生成剩余 MOSS 底片（自动跳过已有文件）
-py -3.12 mv/tools/run_moss_batch.py
+# 直接按已发布的 852 镜分镜表并行渲染并合成（推荐；跳过重新规划与 dry-run，保留终版剪辑）
+py -3.12 mv/tools/run_full_render_parallel.py --workers 3 --only-render
 
-# 2) 渲染 Three.js 24 场景与 Blender 8 英雄场景（GPU）
-python mv/tools/render_three_worlds.py --seconds 6.0
-py -3.12 mv/tools/run_blender_heroes.py
-
-# 3) 全部分镜规划 + dry-run 校验 + 3 进程并行全片渲染 + 封装与质检
-py -3.12 mv/tools/run_full_render_parallel.py --workers 3
+# 可选：把渲染后的无声母版压缩为便于观看/分享的无声预览
+py -3.12 mv/tools/build_silent_preview.py mv/out/Silentroom_Angel_Echo_MV_ReliquaryOfResidualLight_1920x816.mp4 preview.mp4
 ```
 
-## 8. 原工程交付记录（成片和缓存未入库）
-- 最终成片（母版 CRF 14，约 1.3GB）：`out/Silentroom_Angel_Echo_MV_ReliquaryOfResidualLight_1920x816.mp4`
-- 最终成片（分享版 CRF 20，较小体积、同原音轨 AAC）：`out/Silentroom_Angel_Echo_MV_1920x816_Share.mp4`
-- 分镜交互查看器（全部镜头卡，部分附渲染缩略图，可按乐章/构图/文字过滤）：`storyboard/storyboard_viewer.html`
-- 分镜表 Markdown：`storyboard/STORYBOARD.md`
-- 分镜接触表图片：`storyboard/sheets/*.jpg`
-- Demo A/B 终版小样：`out/demos_final/*.mp4`
-- 终片质检报告：`out/final_qc_report.json` 与 `out/final_qc_overview_sheet.jpg`
+### 关于原曲音频与李萨如示波线
+- 为遵守音乐版权、控制仓库体积，仓库**不分发原曲 MP3 与带声母版**。未提供 MP3 时，`--only-render` 会自动输出无声母版并通过无声版 QC（跳过音轨互相关检查），不会报错中断。
+- 若你合法拥有《Silentroom — Angel Echo》原曲，想还原成片中的立体声相位李萨如线与 AAC 320k 原声混流：设置环境变量 `ANGEL_ECHO_AUDIO` 指向你的 MP3（或把 `Silentroom - Angel Echo.mp3` 放到仓库根目录，即 `mv/` 的上一级），再运行上述命令即可。音画对齐网格已内置于 `shots_full.json` 与 `analysis/` 曲线中。
+- 不要用普通模式覆盖分镜表：`run_full_render_parallel.py` 不加 `--only-render` 时会重新调用 `plan_full_storyboard.py` 重新生成剪辑并覆盖 `shots_full.json`；同理 `--dry-run` 会重新生成分镜查看器 HTML（会覆盖内嵌播放器的定制版）。请备份后再运行。如需恢复发布版分镜与定制查看器，从 git 重新检出对应文件即可。
+
+### 如需从零重新生成原创三维/着色器素材（可选，非必需）
+```bash
+# Three.js 24 场景（需要 Playwright，Chrome 路径用环境变量 CHROME_EXE 指定；先生成 .npy）
+python mv/tools/render_three_worlds.py --seconds 6.0
+# Blender 8 英雄场景（BLENDER_EXE 指定 blender 可执行文件路径）
+py -3.12 mv/tools/run_blender_heroes.py
+# GLSL 24 变体（ModernGL）
+py -3.12 mv/tools/render_glsl_worlds.py
+```
+注意：直接重跑 `render_full_mv.py --dry-run` 或重新规划分镜前，请备份已发布的 `storyboard/` 文件。
+
+## 8. 公开版已收录交付物
+- 全曲无声预览（1920×816 母版降采样至 1280×544，精确 7180 帧，24fps，无音轨）：[`../previews/Reliquary.mp4`](../previews/Reliquary.mp4)
+- 分镜交互查看器（全部 **852** 张真实镜头缩略图、内嵌预览视频同步跳转/高亮、按乐章/构图/文字过滤）：`storyboard/storyboard_viewer.html`
+- 发布版分镜数据与文档：`storyboard/shots_full.json`、`storyboard/STORYBOARD.md`
+- 终片全帧解码质检报告与总览图：`docs/qc/final_qc_report.json`、`docs/qc/final_qc_overview_sheet.jpg`、`docs/qc/master_overview_p1~4.jpg`
+- 本地带声母版（不随仓库分发，可自行用第 7 节方法渲染并混音得到）：`out/Silentroom_Angel_Echo_MV_ReliquaryOfResidualLight_1920x816.mp4`（CRF 14，约 1.31 GB）

@@ -19,7 +19,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 3.2
+    "source_start": 3.2,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_001a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -41,7 +43,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 16.55
+    "source_start": 16.55,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_001b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -129,7 +133,9 @@
     "local_frames": 200,
     "w": 768,
     "h": 432,
-    "source_start": 13.62
+    "source_start": 13.62,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_002b.mp4",
+    "frames": 200
   },
   {
     "kind": "video",
@@ -151,7 +157,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 1.54
+    "source_start": 1.54,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_005a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -173,7 +181,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 3.04
+    "source_start": 3.04,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_003a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -195,7 +205,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 15.7
+    "source_start": 15.7,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_003b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -217,7 +229,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 3.14
+    "source_start": 3.14,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_004a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -261,7 +275,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 1.48
+    "source_start": 1.48,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_006a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -283,7 +299,9 @@
     "local_frames": 215,
     "w": 768,
     "h": 432,
-    "source_start": 5.35
+    "source_start": 5.35,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_008a.mp4",
+    "frames": 214
   },
   {
     "kind": "video",
@@ -305,7 +323,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 27.62
+    "source_start": 27.62,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_008b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -371,7 +391,9 @@
     "local_frames": 215,
     "w": 768,
     "h": 432,
-    "source_start": 3.28
+    "source_start": 3.28,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_009a.mp4",
+    "frames": 214
   },
   {
     "kind": "video",
@@ -393,7 +415,9 @@
     "local_frames": 215,
     "w": 768,
     "h": 432,
-    "source_start": 16.96
+    "source_start": 16.96,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_009b.mp4",
+    "frames": 214
   },
   {
     "kind": "video",
@@ -459,7 +483,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 2.62
+    "source_start": 2.62,
+    "video_path": "mv/assets/motion_clips/clips/fungus_time_014a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -481,7 +507,9 @@
     "local_frames": 199,
     "w": 768,
     "h": 432,
-    "source_start": 13.54
+    "source_start": 13.54,
+    "video_path": "mv/assets/motion_clips/clips/fungus_time_014b.mp4",
+    "frames": 199
   },
   {
     "kind": "video",
@@ -547,7 +575,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 9.7
+    "source_start": 9.7,
+    "video_path": "mv/assets/motion_clips/clips/fungus_time_012a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -569,7 +599,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 50.13
+    "source_start": 50.13,
+    "video_path": "mv/assets/motion_clips/clips/fungus_time_012b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -833,7 +865,9 @@
     "local_frames": 182,
     "w": 768,
     "h": 432,
-    "source_start": 12.4
+    "source_start": 12.4,
+    "video_path": "mv/assets/motion_clips/clips/pendulum_022b.mp4",
+    "frames": 182
   },
   {
     "kind": "video",
@@ -855,7 +889,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 7.39
+    "source_start": 7.39,
+    "video_path": "mv/assets/motion_clips/clips/telescope_024a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -921,7 +957,9 @@
     "local_frames": 215,
     "w": 768,
     "h": 432,
-    "source_start": 37.44
+    "source_start": 37.44,
+    "video_path": "mv/assets/motion_clips/clips/fungus_time_015b.mp4",
+    "frames": 214
   },
   {
     "kind": "video",
@@ -987,7 +1025,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 7.29
+    "source_start": 7.29,
+    "video_path": "mv/assets/motion_clips/clips/telescope_023a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1009,7 +1049,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 37.67
+    "source_start": 37.67,
+    "video_path": "mv/assets/motion_clips/clips/telescope_023b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1031,7 +1073,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 4.79
+    "source_start": 4.79,
+    "video_path": "mv/assets/motion_clips/clips/water_drop_028a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1053,7 +1097,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 24.75
+    "source_start": 24.75,
+    "video_path": "mv/assets/motion_clips/clips/water_drop_028b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1251,7 +1297,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 1.3
+    "source_start": 1.3,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_032a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1295,7 +1343,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 56.23
+    "source_start": 56.23,
+    "video_path": "mv/assets/motion_clips/clips/flame_030b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1339,7 +1389,9 @@
     "local_frames": 207,
     "w": 768,
     "h": 432,
-    "source_start": 14.07
+    "source_start": 14.07,
+    "video_path": "mv/assets/motion_clips/clips/flame_031b.mp4",
+    "frames": 207
   },
   {
     "kind": "video",
@@ -1361,7 +1413,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 1.27
+    "source_start": 1.27,
+    "video_path": "mv/assets/motion_clips/clips/jellyfish_033a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1405,7 +1459,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 2.59
+    "source_start": 2.59,
+    "video_path": "mv/assets/motion_clips/clips/aurora_037a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1427,7 +1483,9 @@
     "local_frames": 197,
     "w": 768,
     "h": 432,
-    "source_start": 13.36
+    "source_start": 13.36,
+    "video_path": "mv/assets/motion_clips/clips/aurora_037b.mp4",
+    "frames": 197
   },
   {
     "kind": "video",
@@ -1449,7 +1507,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 11.98
+    "source_start": 11.98,
+    "video_path": "mv/assets/motion_clips/clips/murmuration_034a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1471,7 +1531,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 61.9
+    "source_start": 61.9,
+    "video_path": "mv/assets/motion_clips/clips/murmuration_034b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1559,7 +1621,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 28.02
+    "source_start": 28.02,
+    "video_path": "mv/assets/motion_clips/clips/ferrofluid_040b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1581,7 +1645,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 14.4
+    "source_start": 14.4,
+    "video_path": "mv/assets/motion_clips/clips/aurora_038a.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1603,7 +1669,9 @@
     "local_frames": 216,
     "w": 768,
     "h": 432,
-    "source_start": 74.4
+    "source_start": 74.4,
+    "video_path": "mv/assets/motion_clips/clips/aurora_038b.mp4",
+    "frames": 216
   },
   {
     "kind": "video",
@@ -1952,5 +2020,65 @@
     "w": 768,
     "h": 432,
     "source_start": 47.9
+  },
+  {
+    "kind": "video",
+    "tag": "fungus_timelapse",
+    "chapter": "VIII",
+    "title": "File:Mushroom Timelapse.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Mushroom_Timelapse.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:Mushroom_Timelapse.webm",
+    "license": "CC BY 3.0",
+    "artist": "Ian Berg",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "Wikimedia Commons",
+    "id": "fungus_timelapse_002b",
+    "npy_path": "mv/assets/motion_clips/fungus_timelapse_002b.npy",
+    "video_path": "mv/assets/motion_clips/clips/fungus_timelapse_002b.mp4",
+    "local_frames": 192,
+    "frames": 192,
+    "w": 768,
+    "h": 432,
+    "source_start": 35.028
+  },
+  {
+    "kind": "video",
+    "tag": "lava_vid",
+    "chapter": "XIII",
+    "title": "File:April 22, 2025 — Kīlauea Episode 18 Lava Fountaining Video.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/April_22%2C_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:April_22,_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm",
+    "license": "Public domain",
+    "artist": "USGS video by H. Winslow and M. Patrick",
+    "license_url": "",
+    "source": "Wikimedia Commons",
+    "id": "lava_vid_009a",
+    "npy_path": "mv/assets/motion_clips/lava_vid_009a.npy",
+    "video_path": "mv/assets/motion_clips/clips/lava_vid_009a.mp4",
+    "local_frames": 192,
+    "frames": 192,
+    "w": 768,
+    "h": 432,
+    "source_start": 6.763
+  },
+  {
+    "kind": "video",
+    "tag": "lava_vid",
+    "chapter": "XIII",
+    "title": "File:April 22, 2025 — Kīlauea Episode 18 Lava Fountaining Video.webm",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/April_22%2C_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm",
+    "page": "https://commons.wikimedia.org/wiki/File:April_22,_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm",
+    "license": "Public domain",
+    "artist": "USGS video by H. Winslow and M. Patrick",
+    "license_url": "",
+    "source": "Wikimedia Commons",
+    "id": "lava_vid_009b",
+    "npy_path": "mv/assets/motion_clips/lava_vid_009b.npy",
+    "video_path": "mv/assets/motion_clips/clips/lava_vid_009b.mp4",
+    "local_frames": 192,
+    "frames": 192,
+    "w": 768,
+    "h": 432,
+    "source_start": 32.687
   }
 ]

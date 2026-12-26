@@ -72,6 +72,7 @@ def main():
     log(f"Starting {K} parallel full-render workers...")
     procs = []
     logs = []
+    os.makedirs(os.path.join(PROJ, "render", "segments"), exist_ok=True)
     script_p = os.path.join(PROJ, "tools", "render_full_mv.py")
     for w in range(K):
         lf = open(os.path.join(PROJ, "render", "segments", f"worker_{w}.log"), "w", encoding="utf-8")

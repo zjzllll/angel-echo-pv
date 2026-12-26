@@ -7,7 +7,8 @@
     "path": "mv/assets/glsl_worlds/glsl_02_0_ferrofluid.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_02_0_ferrofluid.mp4"
   },
   {
     "id": "glsl_02_1_ferrofluid",
@@ -17,7 +18,8 @@
     "path": "mv/assets/glsl_worlds/glsl_02_1_ferrofluid.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_02_1_ferrofluid.mp4"
   },
   {
     "id": "glsl_03_0_caustic_pool",
@@ -27,7 +29,8 @@
     "path": "mv/assets/glsl_worlds/glsl_03_0_caustic_pool.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_03_0_caustic_pool.mp4"
   },
   {
     "id": "glsl_03_1_caustic_pool",
@@ -37,7 +40,8 @@
     "path": "mv/assets/glsl_worlds/glsl_03_1_caustic_pool.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_03_1_caustic_pool.mp4"
   },
   {
     "id": "glsl_04_0_crystal_birefringence",
@@ -47,7 +51,8 @@
     "path": "mv/assets/glsl_worlds/glsl_04_0_crystal_birefringence.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_04_0_crystal_birefringence.mp4"
   },
   {
     "id": "glsl_04_1_crystal_birefringence",
@@ -57,7 +62,8 @@
     "path": "mv/assets/glsl_worlds/glsl_04_1_crystal_birefringence.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_04_1_crystal_birefringence.mp4"
   },
   {
     "id": "glsl_05_0_coherent_fringes",
@@ -67,7 +73,8 @@
     "path": "mv/assets/glsl_worlds/glsl_05_0_coherent_fringes.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_05_0_coherent_fringes.mp4"
   },
   {
     "id": "glsl_05_1_coherent_fringes",
@@ -77,7 +84,8 @@
     "path": "mv/assets/glsl_worlds/glsl_05_1_coherent_fringes.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_05_1_coherent_fringes.mp4"
   },
   {
     "id": "glsl_06_0_airy_diffraction",
@@ -87,7 +95,8 @@
     "path": "mv/assets/glsl_worlds/glsl_06_0_airy_diffraction.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_06_0_airy_diffraction.mp4"
   },
   {
     "id": "glsl_06_1_airy_diffraction",
@@ -97,7 +106,8 @@
     "path": "mv/assets/glsl_worlds/glsl_06_1_airy_diffraction.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_06_1_airy_diffraction.mp4"
   },
   {
     "id": "glsl_07_0_marangoni_cells",
@@ -107,7 +117,8 @@
     "path": "mv/assets/glsl_worlds/glsl_07_0_marangoni_cells.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_07_0_marangoni_cells.mp4"
   },
   {
     "id": "glsl_07_1_marangoni_cells",
@@ -117,7 +128,8 @@
     "path": "mv/assets/glsl_worlds/glsl_07_1_marangoni_cells.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_07_1_marangoni_cells.mp4"
   },
   {
     "id": "glsl_08_0_chladni_sand",
@@ -127,7 +139,8 @@
     "path": "mv/assets/glsl_worlds/glsl_08_0_chladni_sand.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_08_0_chladni_sand.mp4"
   },
   {
     "id": "glsl_08_1_chladni_sand",
@@ -137,7 +150,8 @@
     "path": "mv/assets/glsl_worlds/glsl_08_1_chladni_sand.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_08_1_chladni_sand.mp4"
   },
   {
     "id": "glsl_10_0_lensed_starfield",
@@ -147,7 +161,8 @@
     "path": "mv/assets/glsl_worlds/glsl_10_0_lensed_starfield.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_10_0_lensed_starfield.mp4"
   },
   {
     "id": "glsl_10_1_lensed_starfield",
@@ -157,7 +172,8 @@
     "path": "mv/assets/glsl_worlds/glsl_10_1_lensed_starfield.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_10_1_lensed_starfield.mp4"
   },
   {
     "id": "glsl_11_0_contour_glass",
@@ -167,7 +183,8 @@
     "path": "mv/assets/glsl_worlds/glsl_11_0_contour_glass.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_11_0_contour_glass.mp4"
   },
   {
     "id": "glsl_11_1_contour_glass",
@@ -177,7 +194,8 @@
     "path": "mv/assets/glsl_worlds/glsl_11_1_contour_glass.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_11_1_contour_glass.mp4"
   },
   {
     "id": "glsl_00_0_thin_film",
@@ -187,7 +205,8 @@
     "path": "mv/assets/glsl_worlds/glsl_00_0_thin_film.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_00_0_thin_film.mp4"
   },
   {
     "id": "glsl_00_1_thin_film",
@@ -197,7 +216,8 @@
     "path": "mv/assets/glsl_worlds/glsl_00_1_thin_film.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_00_1_thin_film.mp4"
   },
   {
     "id": "glsl_01_0_schlieren",
@@ -207,7 +227,8 @@
     "path": "mv/assets/glsl_worlds/glsl_01_0_schlieren.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_01_0_schlieren.mp4"
   },
   {
     "id": "glsl_01_1_schlieren",
@@ -217,7 +238,8 @@
     "path": "mv/assets/glsl_worlds/glsl_01_1_schlieren.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_01_1_schlieren.mp4"
   },
   {
     "id": "glsl_09_0_reaction_diffusion",
@@ -227,7 +249,8 @@
     "path": "mv/assets/glsl_worlds/glsl_09_0_reaction_diffusion.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_09_0_reaction_diffusion.mp4"
   },
   {
     "id": "glsl_09_1_reaction_diffusion",
@@ -237,6 +260,7 @@
     "path": "mv/assets/glsl_worlds/glsl_09_1_reaction_diffusion.npy",
     "frames": 144,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/glsl_worlds/clips/glsl_09_1_reaction_diffusion.mp4"
   }
 ]

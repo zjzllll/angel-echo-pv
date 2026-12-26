@@ -44,3 +44,9 @@ mv/assets/footage_raw/*
 !mv/assets/footage_raw/motion_candidates_v3.json
 mv/ref_study/*
 !mv/ref_study/*.json
+# Original MP4 plate caches committed for out-of-the-box rendering
+!mv/assets/glsl_worlds/clips/*.mp4
+!mv/assets/three_worlds/clips/*.mp4
+!mv/assets/blender_worlds/clips/*.mp4
+!mv/assets/motion_clips/clips/*.mp4
+!mv/assets/datamosh_ifdrop/clips/*.mp4

@@ -817,5 +817,32 @@
     "license_url": null,
     "page": "https://commons.wikimedia.org/",
     "source": "Wikimedia Commons"
+  },
+  {
+    "id": "fungus_timelapse_002b",
+    "title": "File:Mushroom Timelapse.webm",
+    "artist": "Ian Berg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mushroom_Timelapse.webm",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "lava_vid_009a",
+    "title": "File:April 22, 2025 — Kīlauea Episode 18 Lava Fountaining Video.webm",
+    "artist": "USGS video by H. Winslow and M. Patrick",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:April_22,_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm",
+    "source": "Wikimedia Commons"
+  },
+  {
+    "id": "lava_vid_009b",
+    "title": "File:April 22, 2025 — Kīlauea Episode 18 Lava Fountaining Video.webm",
+    "artist": "USGS video by H. Winslow and M. Patrick",
+    "license": "Public domain",
+    "license_url": "",
+    "page": "https://commons.wikimedia.org/wiki/File:April_22,_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm",
+    "source": "Wikimedia Commons"
   }
 ]

@@ -166,3 +166,18 @@ Each entry links to its source and license. The stills are normalized JPEGs and 
 | footage_raw/cand_038.webm | [File:Aurora borealis timelapse.webm](https://commons.wikimedia.org/wiki/File:Aurora_borealis_timelapse.webm) | Harriniva Hotels&amp;Safaris | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | footage_raw/cand_039.webm | [File:Aurora borealis from Slovenia on 2024 October 6-7 - Polarni sij iz Slovenije 20241006.webm](https://commons.wikimedia.org/wiki/File:Aurora_borealis_from_Slovenia_on_2024_October_6-7_-_Polarni_sij_iz_Slovenije_20241006.webm) | Skies of Slovenia | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | footage_raw/cand_040.webm | [File:Ferrofluid in Simulated Microgravity.webm](https://commons.wikimedia.org/wiki/File:Ferrofluid_in_Simulated_Microgravity.webm) | Alexander O.D. Lorimer | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+
+
+---
+
+## 补充实拍窗口与 MP4 帧缓存说明（残光圣物匣补齐）
+
+为支持仓库克隆后直接复渲发布版 852 镜分镜，`motion_clips/clips/*.mp4` 收录了分镜（含 `extra_sources` 标本格）实际引用的 37 段实拍窗口的 768×432、24fps 转码帧缓存；各窗口对应的原始 Commons 来源、作者与许可均见 `motion_manifest.json` 及 `ASSET_CREDITS.json`（其余 34 个窗口的原始文件为 `footage_raw/cand_*.webm`）。以下 3 个窗口的原始视频未整段收录，仅收录上述已裁切的窗口帧缓存：
+
+| 窗口缓存 | 原始作品 | 作者 | 许可 |
+| --- | --- | --- | --- |
+| `motion_clips/clips/fungus_timelapse_002b.mp4` | [File:Mushroom Timelapse.webm](https://commons.wikimedia.org/wiki/File:Mushroom_Timelapse.webm) | Ian Berg | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| `motion_clips/clips/lava_vid_009a.mp4` | [File:April 22, 2025 — Kīlauea Episode 18 Lava Fountaining Video.webm](https://commons.wikimedia.org/wiki/File:April_22,_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm) | USGS video by H. Winslow and M. Patrick | Public domain |
+| `motion_clips/clips/lava_vid_009b.mp4` | 同上 | USGS video by H. Winslow and M. Patrick | Public domain |
+
+此外，`blender_worlds/clips/`、`three_worlds/clips/`、`glsl_worlds/clips/`、`datamosh_ifdrop/clips/` 下的 `.mp4` 为本工程程序化生成或基于上述公共领域图像生成的原创动画帧缓存（从原无损渲染/真删 I 帧序列以 H.264 CRF 15–18 编码），不包含第三方受保护音轨；`datamosh_ifdrop` 的底片输入为 `assets/moss/` 原创图与公共领域档案图。

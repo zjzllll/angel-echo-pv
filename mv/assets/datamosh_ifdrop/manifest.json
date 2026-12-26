@@ -4,69 +4,79 @@
     "path": "mv/assets/datamosh_ifdrop/ifdrop_00.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_00.mp4"
   },
   {
     "id": "ifdrop_01",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_01.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_01.mp4"
   },
   {
     "id": "ifdrop_02",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_02.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_02.mp4"
   },
   {
     "id": "ifdrop_03",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_03.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_03.mp4"
   },
   {
     "id": "ifdrop_04",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_04.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_04.mp4"
   },
   {
     "id": "ifdrop_05",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_05.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_05.mp4"
   },
   {
     "id": "ifdrop_06",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_06.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_06.mp4"
   },
   {
     "id": "ifdrop_07",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_07.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_07.mp4"
   },
   {
     "id": "ifdrop_08",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_08.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_08.mp4"
   },
   {
     "id": "ifdrop_09",
     "path": "mv/assets/datamosh_ifdrop/ifdrop_09.npy",
     "frames": 120,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/datamosh_ifdrop/clips/ifdrop_09.mp4"
   }
 ]

@@ -5,7 +5,8 @@
     "path": "mv/assets/blender_worlds/hero00_belljar_wing.npy",
     "frames": 108,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/blender_worlds/clips/hero00_belljar_wing.mp4"
   },
   {
     "id": "hero01_obsidian_halo_water",
@@ -13,7 +14,8 @@
     "path": "mv/assets/blender_worlds/hero01_obsidian_halo_water.npy",
     "frames": 108,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/blender_worlds/clips/hero01_obsidian_halo_water.mp4"
   },
   {
     "id": "hero02_slide_curtain",
@@ -21,7 +23,8 @@
     "path": "mv/assets/blender_worlds/hero02_slide_curtain.npy",
     "frames": 108,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/blender_worlds/clips/hero02_slide_curtain.mp4"
   },
   {
     "id": "hero03_porcelain_aperture",
@@ -29,7 +32,8 @@
     "path": "mv/assets/blender_worlds/hero03_porcelain_aperture.npy",
     "frames": 108,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/blender_worlds/clips/hero03_porcelain_aperture.mp4"
   },
   {
     "id": "hero04_pendulum_sanctuary",
@@ -37,7 +41,8 @@
     "path": "mv/assets/blender_worlds/hero04_pendulum_sanctuary.npy",
     "frames": 108,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/blender_worlds/clips/hero04_pendulum_sanctuary.mp4"
   },
   {
     "id": "hero05_meteorite_orrery",
@@ -45,7 +50,8 @@
     "path": "mv/assets/blender_worlds/hero05_meteorite_orrery.npy",
     "frames": 108,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/blender_worlds/clips/hero05_meteorite_orrery.mp4"
   },
   {
     "id": "hero06_ferro_spire",
@@ -53,7 +59,8 @@
     "path": "mv/assets/blender_worlds/hero06_ferro_spire.npy",
     "frames": 108,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/blender_worlds/clips/hero06_ferro_spire.mp4"
   },
   {
     "id": "hero07_chambered_spiral",
@@ -61,6 +68,7 @@
     "path": "mv/assets/blender_worlds/hero07_chambered_spiral.npy",
     "frames": 108,
     "w": 1280,
-    "h": 544
+    "h": 544,
+    "video_path": "mv/assets/blender_worlds/clips/hero07_chambered_spiral.mp4"
   }
 ]

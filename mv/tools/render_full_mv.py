@@ -18,7 +18,7 @@ sys.path.insert(0, TOOLS)
 from render_engine import Engine, PROJ
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
-AUDIO = os.path.join(os.path.dirname(PROJ), "Silentroom - Angel Echo.mp3")
+AUDIO = os.getenv("ANGEL_ECHO_AUDIO") or os.path.join(os.path.dirname(PROJ), "Silentroom - Angel Echo.mp3")
 SB_DIR = os.path.join(PROJ, "storyboard")
 SHOTS_JSON = os.path.join(SB_DIR, "shots_full.json")
 THUMB_DIR = os.path.join(SB_DIR, "thumbs")
@@ -358,13 +358,18 @@ def run_assemble(skip_mux=False):
     cmd = [
         FF, "-y", "-loglevel", "warning",
         "-f", "concat", "-safe", "0", "-i", list_file,
-        "-i", AUDIO,
-        "-map", "0:v:0", "-map", "1:a:0",
+        "-map", "0:v:0",
         "-c:v", "copy",
-        "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
-        "-movflags", "+faststart", "-shortest",
-        final_mp4,
+        "-movflags", "+faststart",
     ]
+    if os.path.exists(AUDIO):
+        cmd += [
+            "-i", AUDIO, "-map", "1:a:0",
+            "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-shortest",
+        ]
+    else:
+        print("Audio MP3 not found; assembling silent master. Set ANGEL_ECHO_AUDIO to mux licensed audio.", flush=True)
+    cmd.append(final_mp4)
     print("Running concat+mux:", " ".join(cmd), flush=True)
     r = subprocess.run(cmd, capture_output=True, text=True)
     print("concat rc:", r.returncode, r.stderr[-1500:], flush=True)
@@ -378,9 +383,10 @@ def do_qc_only():
     from scipy.signal import correlate
     container = av.open(final_mp4)
     vstream = [s for s in container.streams if s.type == "video"][0]
-    astream = [s for s in container.streams if s.type == "audio"][0]
+    astreams = [s for s in container.streams if s.type == "audio"]
+    astream = astreams[0] if astreams else None
     v_dur = float(vstream.duration * vstream.time_base)
-    a_dur = float(astream.duration * astream.time_base)
+    a_dur = float(astream.duration * astream.time_base) if (astream is not None and astream.duration is not None) else 0.0
     frames_n = 0
     sample_step = 48
     sample_imgs = []
@@ -426,28 +432,35 @@ def do_qc_only():
 
     print(f"QC decoded video frames = {frames_n} (expected {N_FRAMES}), video_dur={v_dur:.4f}s, audio_dur={a_dur:.3f}s, mean_sampled_luma={mean_luma_sum/(frames_n/2):.3f}", flush=True)
 
-    # Audio sync check
-    c2 = av.open(final_mp4)
-    ast2 = [s for s in c2.streams if s.type == "audio"][0]
-    pcm_out = []
-    for packet in c2.demux(ast2):
-        for frm in packet.decode():
-            pcm_out.append(frm.to_ndarray())
-    c2.close()
-    ao = np.concatenate(pcm_out, axis=-1)
-    ao = ao.astype(np.float32) / (32768.0 if np.max(np.abs(ao)) > 10 else 1.0)
-    if ao.ndim > 1:
-        ao = ao.mean(axis=0)
-    y_orig, sr_o = librosa.load(AUDIO, sr=48000, mono=True, duration=30)
-    n_chk = min(len(y_orig), len(ao), sr_o * 25)
-    x1 = y_orig[:n_chk] - y_orig[:n_chk].mean()
-    x2 = ao[:n_chk] - ao[:n_chk].mean()
-    cc = correlate(x1, x2, mode="full", method="fft")
-    lags = np.arange(-len(x2) + 1, len(x1))
-    m = np.abs(lags) < 4800
-    idx = np.where(m)[0][np.argmax(cc[m])]
-    lag_samples = int(lags[idx])
-    corr_norm = float(cc[idx] / (np.linalg.norm(x1)*np.linalg.norm(x2) + 1e-9))
+    # Audio sync check (only when audio is muxed and source mp3 is available)
+    lag_ms = None
+    corr_norm = None
+    if os.path.exists(AUDIO):
+        c2 = av.open(final_mp4)
+        ast2 = [s for s in c2.streams if s.type == "audio"]
+        if ast2:
+            pcm_out = []
+            for packet in c2.demux(ast2[0]):
+                for frm in packet.decode():
+                    pcm_out.append(frm.to_ndarray())
+            c2.close()
+            if pcm_out:
+                ao = np.concatenate(pcm_out, axis=-1)
+                ao = ao.astype(np.float32) / (32768.0 if np.max(np.abs(ao)) > 10 else 1.0)
+                if ao.ndim > 1:
+                    ao = ao.mean(axis=0)
+                y_orig, sr_o = librosa.load(AUDIO, sr=48000, mono=True, duration=30)
+                n_chk = min(len(y_orig), len(ao), sr_o * 25)
+                if n_chk > 1024:
+                    x1 = y_orig[:n_chk] - y_orig[:n_chk].mean()
+                    x2 = ao[:n_chk] - ao[:n_chk].mean()
+                    cc = correlate(x1, x2, mode="full", method="fft")
+                    lags = np.arange(-len(x2) + 1, len(x1))
+                    m = np.abs(lags) < 4800
+                    idx = np.where(m)[0][np.argmax(cc[m])]
+                    lag_samples = int(lags[idx])
+                    corr_norm = float(cc[idx] / (np.linalg.norm(x1)*np.linalg.norm(x2) + 1e-9))
+                    lag_ms = round(lag_samples / 48.0, 3)
 
     cols = 5
     rows = (len(sample_imgs) + cols - 1) // cols
@@ -469,7 +482,7 @@ def do_qc_only():
         "video_duration_s": round(v_dur, 4),
         "audio_duration_s": round(a_dur, 3),
         "mean_luma": round(mean_luma_sum / max(1, frames_n // 2), 4),
-        "audio_sync_lag_ms": round(lag_samples / 48.0, 3),
+        "audio_sync_lag_ms": lag_ms,
         "audio_corr": round(corr_norm, 5),
         "freeze_runs_ge_1s": freeze_runs,
         "dark_runs_lt0.012_ge_2s": dark_runs,
